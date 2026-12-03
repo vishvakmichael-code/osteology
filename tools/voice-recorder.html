@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice recorder · Osteologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<!--
+  Record the story's voice-over, one clip per subtitle line.
+  Open it from the local server in Chrome (http://127.0.0.1:8001/tools/voice-recorder.html), press "Choose the voice folder"
+  and pick  osteology demo/audio/voice . Each saved take is written there as <line-id>.wav and listed in index.json;
+  the site plays a line's clip the moment its subtitle appears.
+  The line list below must match the subtitles in index.html word for word (the clip name is made from the words).
+-->
+<style>
+  :root { --head: "Source Serif 4", Georgia, serif; --sans: "DM Sans", Arial, sans-serif; --cream: #FFF6DC; --amber: #E8A94A; --ink: #2B2A27; --red: #E0675A; --green: #8FC79A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 500 15px/1.4 var(--sans); color: var(--cream); background: radial-gradient(80% 90% at 55% 45%, #4a2a13 0%, #2a170a 55%, #160c04 100%); display: grid; grid-template-columns: 380px 1fr; overflow: hidden; }
+  aside { border-right: 1px solid rgba(255,246,220,.1); overflow-y: auto; padding: 22px 18px 40px; }
+  h1 { font: 600 22px/1.1 var(--head); margin: 0 0 4px; letter-spacing: .01em; }
+  .sub { color: rgba(255,246,220,.6); font-size: 13px; margin: 0 0 18px; }
+  .scene { margin: 18px 0 6px; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  .line { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: start; width: 100%; text-align: left; padding: 10px 10px; margin: 2px 0; border: 1px solid transparent; border-radius: 10px; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .line:hover { background: rgba(255,246,220,.05); }
+  .line.on { background: rgba(232,169,74,.12); border-color: rgba(232,169,74,.5); }
+  .line .n { font: 700 12px/20px var(--sans); color: rgba(255,246,220,.45); }
+  .line .t { font-size: 14px; line-height: 1.35; }
+  .line .t mark, .cap mark { background: none; color: var(--amber); }
+  .chip { font: 700 11px/1 var(--sans); padding: 5px 8px; border-radius: 99px; white-space: nowrap; background: rgba(255,246,220,.08); color: rgba(255,246,220,.55); }
+  .chip.ok { background: rgba(143,199,154,.16); color: var(--green); }
+  .chip.long { background: rgba(224,103,90,.16); color: var(--red); }
+  main { display: flex; flex-direction: column; padding: 22px 28px; gap: 16px; min-width: 0; overflow-y: auto; }
+  .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .folder { margin-left: auto; color: rgba(255,246,220,.6); font-size: 13px; }
+  .folder b { color: var(--green); }
+  .folder b.no { color: var(--red); }
+  .screen { position: relative; width: 100%; max-width: 1100px; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #0d0703; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .screen .ev { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 8%; color: rgba(255,246,220,.55); font-size: 15px; }
+  .screen .ev b { display: block; margin-bottom: 8px; font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  .cap { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: max-content; max-width: 80%; text-align: center; padding: 10px 22px; border-radius: 26px; background: rgba(23,18,14,.78); font: 600 clamp(16px, 2vw, 26px)/1.3 var(--sans); text-wrap: balance; }
+  .cap.big { bottom: auto; top: 50%; transform: translate(-50%, -50%); background: none; font: 400 clamp(22px, 3vw, 40px)/1.15 var(--head); text-transform: uppercase; text-shadow: 0 2px 16px rgba(0,0,0,.6); }
+  .count { position: absolute; inset: 0; display: grid; place-items: center; font: 600 120px/1 var(--head); color: var(--cream); background: rgba(13,7,3,.45); text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+  .count[hidden], .rec[hidden] { display: none; }
+  .rec { position: absolute; top: 16px; left: 16px; display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 99px; background: rgba(13,7,3,.7); font: 700 12px/1 var(--sans); letter-spacing: .1em; }
+  .rec i { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .meter { width: 80px; height: 6px; border-radius: 3px; background: rgba(255,246,220,.15); overflow: hidden; }
+  .meter span { display: block; height: 100%; width: 0; background: var(--green); }
+  .bar { max-width: 1100px; }
+  .bar .lbl { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,246,220,.65); margin-bottom: 6px; }
+  .track { position: relative; height: 14px; border-radius: 7px; background: rgba(255,246,220,.08); overflow: hidden; }
+  .track .win { position: absolute; top: 0; bottom: 0; left: 0; background: rgba(255,246,220,.12); border-right: 2px dashed rgba(255,246,220,.5); }
+  .track .take { position: absolute; top: 3px; bottom: 3px; left: 0; border-radius: 4px; background: var(--green); }
+  .track .take.long { background: var(--red); }
+  .track .prev { position: absolute; top: 3px; bottom: 3px; left: 0; border-radius: 4px; background: rgba(143,199,154,.45); }
+  .verdict { margin-top: 8px; font-size: 14px; min-height: 1.4em; }
+  .verdict.ok { color: var(--green); } .verdict.long { color: var(--red); }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  button.b { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(255,246,220,.25); background: rgba(255,246,220,.06); color: var(--cream); font: 600 15px/1 var(--sans); cursor: pointer; }
+  button.b:hover:not(:disabled) { background: rgba(255,246,220,.12); }
+  button.b:disabled { opacity: .35; cursor: default; }
+  button.b.main { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  button.b.recb { background: var(--red); border-color: var(--red); color: #fff; }
+  button.b kbd { font: 600 11px/1 var(--sans); padding: 3px 6px; border-radius: 5px; background: rgba(0,0,0,.18); }
+  .tips { max-width: 1100px; color: rgba(255,246,220,.55); font-size: 13px; line-height: 1.5; }
+  .tips b { color: rgba(255,246,220,.8); }
+  .toast { position: fixed; right: 22px; bottom: 22px; padding: 12px 16px; border-radius: 12px; background: var(--cream); color: var(--ink); font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: opacity .3s, transform .3s; }
+  .toast[hidden] { display: block; opacity: 0; transform: translateY(10px); pointer-events: none; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Voice recorder</h1>
+  <p class="sub">One take per subtitle line. Pick a line, press <b>R</b>, read it as the scene plays, press <b>Space</b> to stop.</p>
+  <div id="list"></div>
+</aside>
+<main>
+  <div class="top">
+    <button class="b" id="folderBtn" type="button">Choose the voice folder</button>
+    <span class="folder" id="folderInfo">Not chosen yet: pick <b class="no">osteology demo / audio / voice</b></span>
+  </div>
+  <div class="screen" id="screen">
+    <video id="vid" muted playsinline preload="auto"></video>
+    <div class="ev" id="ev" hidden></div>
+    <p class="cap" id="cap"></p>
+    <div class="count" id="count" hidden></div>
+    <div class="rec" id="rec" hidden><i></i>REC<span class="meter"><span id="lvl"></span></span></div>
+  </div>
+  <div class="bar">
+    <div class="lbl"><span id="winLbl"></span><span id="takeLbl"></span></div>
+    <div class="track"><span class="win" id="win"></span><span class="prev" id="prevTake"></span><span class="take" id="take"></span></div>
+    <p class="verdict" id="verdict"></p>
+  </div>
+  <div class="btns">
+    <button class="b recb" id="recBtn" type="button">● Record <kbd>R</kbd></button>
+    <button class="b" id="stopBtn" type="button" disabled>■ Stop <kbd>Space</kbd></button>
+    <button class="b" id="playBtn" type="button" disabled>▶ Play with the scene <kbd>P</kbd></button>
+    <button class="b main" id="saveBtn" type="button" disabled>Save this take <kbd>S</kbd></button>
+    <button class="b" id="nextBtn" type="button">Next line <kbd>→</kbd></button>
+  </div>
+  <p class="tips"><b>Timing:</b> the dashed line is how long the subtitle is on screen. Keep your take inside it (green). If a line runs long (red), read it a little quicker, or save it anyway and Claude will stretch that subtitle to fit.
+  Silence before and after you speak is trimmed automatically, so you can take a breath before starting.<br>
+  <b>Lines marked “when the visitor acts”</b> play when the visitor does something in the 3D shelf, so they have no fixed window; just keep them short.</p>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function () {
+  var RATE = 0.9, FILM_RATES = { prologue: 1.15 }; // the site plays the films at 0.9x, the prologue at 1.15x
+  function rateOf(l) { return FILM_RATES[l.film] || RATE; }
+  // scene, film, from/to (film seconds, as in index.html), html exactly as on screen. after: spoken straight after the line before it, sharing its window.
+  var LINES = [
+    { s: 'Prologue', film: 'prologue', from: 2.0, to: 7.0, h: 'You are an <mark>archaeology</mark> student, writing a paper on <mark>animal anatomy</mark>.' },
+    { s: 'Prologue', film: 'prologue', from: 8.8, to: 13.0, h: 'For your research, you want to study real wolf bones.' },
+    { s: 'Prologue', film: 'prologue', from: 14.8, to: 17.9, h: 'But you have no access to wolf bones to study.' },
+    { s: 'Prologue', film: 'prologue', from: 19.8, to: 25.6, h: 'Now you will write to a museum regarding your visit for research.' },
+    { s: 'The museum doors', film: 'doors', from: 0.4, to: 3.7, h: 'You visit the museum.' },
+    { s: 'The shelf (3D)', ev: 'Shown when the visitors’ book comes into view', h: 'Your visitors&rsquo; book.' },
+    { s: 'The shelf (3D)', ev: 'Shown when the book is on the table', h: 'The visitors&rsquo; book is on the table in front of you', big: true },
+    { s: 'The shelf (3D)', ev: 'Shown as the camera walks to the shelf', h: 'The bones are kept behind closed doors.' },
+    { s: 'The shelf (3D)', ev: 'Shown when the shelf doors are open', h: 'Each box holds one animal, labelled with its Latin name. Which one is the wolf?' },
+    { s: 'The shelf (3D)', ev: 'Shown if the visitor picks the bear box', h: 'Ursus arctos is the brown bear. You are studying a wolf.' },
+    { s: 'The shelf (3D)', ev: 'Shown if the visitor picks the fox box', h: 'Vulpes vulpes is the red fox. A wolf is a different animal.' },
+    { s: 'The shelf (3D)', ev: 'Shown when the wolf box is picked', h: '<mark>Canis lupus</mark>: the wolf. It&rsquo;s coming to you.' },
+    { s: 'The shelf (3D)', ev: 'Shown when the box lands on the table', h: 'Box 2 is on the table in front of you', big: true },
+    { s: 'Fire protocol', film: 'fire', from: 0.3, to: 3.7, h: 'Every box goes back where it belongs.' },
+    { s: 'Fire protocol', film: 'fire', from: 3.75, to: 6.6, h: 'Fire doors are heavy for a reason.' },
+    { s: 'Fire protocol', film: 'fire', from: 6.9, to: 10.2, h: 'At night, the museum is dark and quiet.' },
+    { s: 'Fire protocol', film: 'fire', from: 10.5, to: 15.4, h: 'If a fire ever breaks out, the closed door <mark>keeps the bones safe</mark>.' },
+    { s: 'Fire protocol', film: 'fire', from: 15.9, to: 19.6, h: 'In the morning, everything is just as it was.' },
+    { s: 'Ending', film: 'ending', from: 0.6, to: 2.2, h: 'You have your reading now.' },
+    { s: 'Ending', film: 'ending', from: 3.2, to: 6.0, h: 'Research only counts when it is <mark>shared</mark>.' },
+    { s: 'Ending', film: 'ending', from: 6.9, to: 12.0, h: 'Like every osteologist, you publish it, so others can read it, check it and build on it.' }
+  ];
+  // the same naming rule as VOICE.id in index.html
+  function id(html) { var d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<small[\s\S]*?<\/small>|<svg[\s\S]*?<\/svg>/g, ''); return d.textContent.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64); }
+  LINES.forEach(function (l, n) { l.id = id(l.h); l.n = n; });
+  var $ = function (q) { return document.querySelector(q); };
+  var vid = $('#vid'), cap = $('#cap'), ev = $('#ev'), list = $('#list');
+  var cur = 0, dir = null, index = {}, takes = {}, saved = {}, actx = null, stream = null, rec = null, chunks = [], recording = false, playing = null, stopTimer = 0, meterRaf = 0;
+
+  function winSec(l) { return l.film ? (l.to - l.from) / rateOf(l) : 0; }
+  function durOf(l) { return takes[l.id] ? takes[l.id].dur : (index[l.id] ? index[l.id].d : 0); }
+  function prevOf(l) { return l.after ? LINES[l.n - 1] : null; }
+  function used(l) { var p = prevOf(l); return durOf(l) + (p ? durOf(p) + 0.15 : 0); }
+  function fits(l) { return !l.film || used(l) <= winSec(l) + 0.05; }
+
+  function renderList() {
+    var html = '', last = '';
+    LINES.forEach(function (l, n) {
+      if (l.s !== last) { html += '<p class="scene">' + l.s + '</p>'; last = l.s; }
+      var d = durOf(l), chip = d ? '<span class="chip ' + (fits(l) ? 'ok' : 'long') + '">' + (takes[l.id] && !saved[l.id] ? 'unsaved ' : '✓ ') + d.toFixed(1) + ' s</span>' : '<span class="chip">' + (l.film ? winSec(l).toFixed(1) + ' s' : 'when the visitor acts') + '</span>';
+      html += '<button type="button" class="line' + (n === cur ? ' on' : '') + '" data-n="' + n + '"><span class="n">' + (n + 1) + '</span><span class="t">' + l.h + '</span>' + chip + '</button>';
+    });
+    list.innerHTML = html;
+    [].forEach.call(list.querySelectorAll('.line'), function (b) { b.onclick = function () { if (!recording) select(+b.dataset.n); }; });
+  }
+  function showCap(l, on) { cap.innerHTML = on ? l.h : ''; cap.className = 'cap' + (l.big ? ' big' : ''); cap.style.display = on ? '' : 'none'; }
+  function select(n) {
+    stopPlay(); cur = Math.max(0, Math.min(LINES.length - 1, n)); var l = LINES[cur];
+    if (l.film) {
+      ev.hidden = true; vid.style.display = '';
+      var src = '../video/' + l.film + '.mp4'; if (vid.getAttribute('src') !== src) vid.setAttribute('src', src);
+      var seek = function () { try { vid.currentTime = l.from; } catch (e) {} }; if (vid.readyState >= 1) seek(); else vid.addEventListener('loadedmetadata', seek, { once: true });
+      vid.pause();
+    } else { vid.pause(); vid.style.display = 'none'; ev.hidden = false; ev.innerHTML = '<div><b>When the visitor acts</b>' + l.ev + '</div>'; }
+    showCap(l, true); renderList(); renderBar();
+    var row = list.querySelector('.line.on'); if (row) row.scrollIntoView({ block: 'nearest' });
+  }
+  function renderBar() {
+    var l = LINES[cur], p = prevOf(l), w = winSec(l), d = durOf(l), pd = p ? durOf(p) : 0, scale = Math.max(w || 5, used(l), 1) * 1.1;
+    $('#win').style.width = (w ? w / scale * 100 : 0) + '%'; $('#win').style.display = w ? '' : 'none';
+    $('#prevTake').style.width = (pd ? pd / scale * 100 : 0) + '%';
+    var tk = $('#take'); tk.style.left = (pd ? (pd + .15) / scale * 100 : 0) + '%'; tk.style.width = (d / scale * 100) + '%'; tk.classList.toggle('long', !fits(l));
+    $('#winLbl').textContent = l.film ? 'Subtitle on screen: ' + w.toFixed(1) + ' s' + (p ? ' (shared with the line before)' : '') : 'No fixed window: keep it short';
+    $('#takeLbl').textContent = d ? 'Your take: ' + d.toFixed(1) + ' s' + (p && pd ? ' + ' + pd.toFixed(1) + ' s before it' : '') : 'No take yet';
+    var v = $('#verdict');
+    if (!d) { v.textContent = p && !pd ? 'Record the line before this one first: they share one window.' : ''; v.className = 'verdict'; }
+    else if (!l.film) { v.textContent = d > 4.5 ? 'A little long for a moment the visitor triggers; try a quicker read.' : 'Good length.'; v.className = 'verdict ' + (d > 4.5 ? 'long' : 'ok'); }
+    else if (fits(l)) { v.textContent = 'Fits, with ' + (w - used(l)).toFixed(1) + ' s to spare.'; v.className = 'verdict ok'; }
+    else { v.textContent = 'Runs ' + (used(l) - w).toFixed(1) + ' s past the subtitle. Read a little quicker, or save it and the subtitle will be stretched.'; v.className = 'verdict long'; }
+    $('#playBtn').disabled = !d || recording; $('#saveBtn').disabled = !takes[l.id] || saved[l.id] || recording;
+    $('#recBtn').disabled = recording; $('#stopBtn').disabled = !recording && !playing;
+  }
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(function () { e.hidden = true; }, 2600); }
+
+  // ---- recording
+  function ensureMic() {
+    if (stream) return Promise.resolve(stream);
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false, channelCount: 1 } }).then(function (s) { stream = s; return s; });
+  }
+  function startRec() {
+    if (recording) return; stopPlay(); var l = LINES[cur];
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    ensureMic().then(function (s) {
+      recording = true; renderBar();
+      if (l.film) { try { vid.currentTime = l.from; } catch (e) {} }
+      showCap(l, false);
+      var n = 3, c = $('#count'); c.hidden = false; c.textContent = n;
+      var iv = setInterval(function () {
+        n--; if (n > 0) { c.textContent = n; return; }
+        clearInterval(iv); c.hidden = true; showCap(l, true);
+        chunks = []; rec = new MediaRecorder(s); rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); }; rec.onstop = finishRec; rec.start();
+        $('#rec').hidden = false; meter(s);
+        if (l.film) { vid.playbackRate = rateOf(l); vid.play().catch(function () {}); }
+        stopTimer = setTimeout(stopRec, ((winSec(l) || 6) + 4) * 1000);
+      }, 700);
+    }).catch(function () { toast('The microphone is blocked. Allow it in the address bar and try again.'); recording = false; renderBar(); });
+  }
+  function meter(s) {
+    var src = actx.createMediaStreamSource(s), an = actx.createAnalyser(); an.fftSize = 1024; src.connect(an); var buf = new Float32Array(an.fftSize), lvl = $('#lvl');
+    (function loop() { if (!recording) { lvl.style.width = 0; src.disconnect(); return; } an.getFloatTimeDomainData(buf); var pk = 0; for (var i = 0; i < buf.length; i++) pk = Math.max(pk, Math.abs(buf[i])); lvl.style.width = Math.min(100, pk * 140) + '%'; lvl.style.background = pk > .95 ? 'var(--red)' : 'var(--green)'; meterRaf = requestAnimationFrame(loop); })();
+  }
+  function stopRec() { clearTimeout(stopTimer); if (rec && rec.state === 'recording') rec.stop(); vid.pause(); $('#rec').hidden = true; }
+  function finishRec() {
+    var l = LINES[cur], blob = new Blob(chunks, { type: rec.mimeType });
+    blob.arrayBuffer().then(function (ab) { return actx.decodeAudioData(ab); }).then(function (ab) {
+      var x = ab.getChannelData(0), sr = ab.sampleRate, pk = 0, i;
+      for (i = 0; i < x.length; i++) pk = Math.max(pk, Math.abs(x[i]));
+      // find the speech in 20 ms steps; a short sound cut off by silence at either end (the click of a key) is not speech
+      var W = Math.round(sr * 0.02), env = [], segs = [], s0 = -1, j, e;
+      for (j = 0; j + W <= x.length; j += W) { e = 0; for (i = j; i < j + W; i++) e += x[i] * x[i]; env.push(Math.sqrt(e / W)); }
+      var epk = Math.max.apply(null, env), th = Math.max(0.004, epk * 0.08);
+      env.forEach(function (v, k) { if (v > th && s0 < 0) s0 = k; if (v <= th && s0 >= 0) { segs.push([s0, k]); s0 = -1; } }); if (s0 >= 0) segs.push([s0, env.length]);
+      var blip = function (g, gap) { return (g[1] - g[0]) * 0.02 < 0.12 && gap * 0.02 > 0.4; };
+      while (segs.length > 1 && blip(segs[segs.length - 1], segs[segs.length - 1][0] - segs[segs.length - 2][1])) segs.pop();
+      while (segs.length > 1 && blip(segs[0], segs[1][0] - segs[0][1])) segs.shift();
+      var a = segs.length ? segs[0][0] * W : 0, b = segs.length ? segs[segs.length - 1][1] * W : x.length - 1;
+      a = Math.max(0, a - Math.round(sr * 0.05)); b = Math.min(x.length - 1, b + Math.round(sr * 0.2));
+      var g = pk > 0 ? Math.min(4, 0.89 / pk) : 1, out = new Float32Array(Math.max(0, b - a));
+      for (i = 0; i < out.length; i++) { var f = Math.min(1, i / (sr * 0.01), (out.length - i) / (sr * 0.03)); out[i] = x[a + i] * g * f; }
+      recording = false;
+      if (pk < 0.02 || out.length < sr * 0.3) { toast('That take was silent. Check the microphone and try again.'); renderBar(); return; }
+      takes[l.id] = { pcm: out, sr: sr, dur: out.length / sr }; saved[l.id] = false;
+      renderList(); renderBar(); playTake();
+    }).catch(function () { recording = false; toast('Could not read that take; please try again.'); renderBar(); });
+  }
+
+  // ---- play back: the scene from the subtitle's start, with the take (and the line before it, if they share a window)
+  function bufferFor(l) {
+    if (takes[l.id]) { var t = takes[l.id], ab = actx.createBuffer(1, t.pcm.length, t.sr); ab.copyToChannel(t.pcm, 0); return Promise.resolve(ab); }
+    if (index[l.id]) return fetch('../audio/voice/' + index[l.id].f, { cache: 'no-cache' }).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return actx.decodeAudioData(b); });
+    return Promise.resolve(null);
+  }
+  function playTake() {
+    stopPlay(); var l = LINES[cur], p = prevOf(l);
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    Promise.all([p ? bufferFor(p) : Promise.resolve(null), bufferFor(l)]).then(function (bs) {
+      var t = actx.currentTime + 0.05, srcs = [];
+      bs.forEach(function (ab, k) { if (!ab) return; var s = actx.createBufferSource(); s.buffer = ab; s.connect(actx.destination); s.start(t); srcs.push(s); t += ab.duration + (k === 0 ? 0.15 : 0); });
+      var end = t - actx.currentTime;
+      if (l.film) { try { vid.currentTime = l.from; } catch (e) {} vid.playbackRate = rateOf(l); vid.play().catch(function () {}); showCap(l, true); }
+      var stopAt = Math.max(end, winSec(l)) + 0.6;
+      playing = { srcs: srcs, timer: setTimeout(function () { stopPlay(); select(cur); }, stopAt * 1000) };
+      renderBar();
+    });
+  }
+  function stopPlay() { if (!playing) return; clearTimeout(playing.timer); playing.srcs.forEach(function (s) { try { s.stop(); } catch (e) {} }); playing = null; vid.pause(); renderBar(); }
+
+  // ---- saving: <id>.wav into the chosen folder, plus index.json for the site
+  function wav(t) {
+    var n = t.pcm.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = function (o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, t.sr, true); v.setUint32(28, t.sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) { var s = Math.max(-1, Math.min(1, t.pcm[i])); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+  function writeFile(name, blob) { return dir.getFileHandle(name, { create: true }).then(function (h) { return h.createWritable(); }).then(function (wr) { return wr.write(blob).then(function () { return wr.close(); }); }); }
+  function save() {
+    var l = LINES[cur], t = takes[l.id]; if (!t || saved[l.id]) return;
+    if (!dir) {
+      if (!window.showDirectoryPicker) { var a = document.createElement('a'); a.href = URL.createObjectURL(wav(t)); a.download = l.id + '.wav'; a.click(); saved[l.id] = true; toast('Downloaded ' + l.id + '.wav. Move it into audio/voice.'); renderList(); renderBar(); return; }
+      toast('First choose the voice folder (osteology demo / audio / voice).'); return;
+    }
+    var name = l.id + '.wav';
+    writeFile(name, wav(t)).then(function () {
+      return dir.getFileHandle('index.json', { create: true }).then(function (h) { return h.getFile(); }).then(function (f) { return f.text(); }).then(function (txt) {
+        var j = {}; try { j = JSON.parse(txt || '{}') || {}; } catch (e) {}
+        j[l.id] = { f: name, d: +t.dur.toFixed(2) };
+        index = j; return writeFile('index.json', new Blob([JSON.stringify(j, null, 1) + '\n'], { type: 'application/json' }));
+      });
+    }).then(function () { saved[l.id] = true; toast('Saved. The site will now speak this line.'); renderList(); renderBar(); })
+      .catch(function (e) { toast('Could not save: ' + (e && e.message || e)); });
+  }
+  $('#folderBtn').onclick = function () {
+    if (!window.showDirectoryPicker) { toast('This browser cannot write to folders. Use Chrome, or takes will download instead.'); return; }
+    window.showDirectoryPicker({ id: 'osteologia-voice', mode: 'readwrite' }).then(function (d) {
+      dir = d; var ok = d.name === 'voice', info = $('#folderInfo');
+      info.innerHTML = 'Saving to: <b class="' + (ok ? '' : 'no') + '">' + d.name + '</b>' + (ok ? '' : ' &nbsp;(expected the <b>voice</b> folder inside audio)');
+      return d.getFileHandle('index.json', { create: true }).then(function (h) { return h.getFile(); }).then(function (f) { return f.text(); }).then(function (txt) { try { index = JSON.parse(txt || '{}') || {}; } catch (e) {} renderList(); renderBar(); });
+    }).catch(function () {});
+  };
+
+  $('#recBtn').onclick = startRec; $('#stopBtn').onclick = function () { if (recording) stopRec(); else stopPlay(); };
+  $('#playBtn').onclick = playTake; $('#saveBtn').onclick = save; $('#nextBtn').onclick = function () { if (!recording) select(cur + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    var k = e.key.toLowerCase();
+    if (k === 'r' && !recording) { e.preventDefault(); startRec(); }
+    else if (k === ' ') { e.preventDefault(); if (recording) stopRec(); else if (playing) stopPlay(); }
+    else if (k === 'p' && !recording) { if (durOf(LINES[cur])) playTake(); }
+    else if (k === 's' && !recording) save();
+    else if ((k === 'arrowright' || k === 'arrowdown') && !recording) { e.preventDefault(); select(cur + 1); }
+    else if ((k === 'arrowleft' || k === 'arrowup') && !recording) { e.preventDefault(); select(cur - 1); }
+  });
+  window.addEventListener('beforeunload', function (e) { if (Object.keys(saved).some(function (k) { return !saved[k]; })) { e.preventDefault(); e.returnValue = ''; } });
+  // what is already recorded (read from the server until a folder is chosen)
+  fetch('../audio/voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { index = j || {}; renderList(); renderBar(); }).catch(function () {});
+  select(0);
+})();
+</script>
+</body>
+</html>

@@ -74,3 +74,5 @@ Csanády, Križovský and Hlôška (2019), Turkish Journal of Zoology 43(6):580�
 ## Credits
 
 The 3D skeleton on the measure screen is based on "Wolf Skeleton" (https://sketchfab.com/3d-models/wolf-skeleton-1b447d8c2f7c4e69b40db888fbe3b187) by Ahnaf Tauseef (https://sketchfab.com/ahnaftauseef), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). It was simplified and the pelvis bones were tagged for colouring.
+
+The laptop in the story films is "MacBook Pro 14" 3D model" by Jonas Silva, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). It is used in the Blender scene (`blender/assets/laptop/`) with its screen material replaced. MacBook Pro is a trademark of Apple Inc.; the model has no Apple logo and is not made by or connected with Apple.

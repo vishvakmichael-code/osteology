@@ -309,8 +309,37 @@
   .bphoto img { display: block; height: 26cqw; width: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: .25cqw; }
   .bphoto figcaption { font: 700 .9cqw/1.6 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #612826; text-align: center; }
   .bphoto.look { transform: rotate(0) scale(1.03); box-shadow: 0 0 0 .3cqw #E8A94A, 0 0 3cqw rgba(232,169,74,.55), 0 .8cqw 2.4cqw rgba(0,0,0,.5); }
+  .card .bmain .bline { margin: 0 0 1.8cqw; font: 500 1.7cqw/1.45 var(--sans); color: #FFF6DC; max-width: 34cqw; text-shadow: 0 .1cqw .6cqw rgba(0,0,0,.6); }
+  .card .bmain .bmag { display: flex; align-items: center; gap: .8cqw; margin: 0 0 3cqw; font: 600 1.4cqw/1.3 var(--sans); color: #E8A94A; }
+  .bmag svg { width: 2.2cqw; height: 2.2cqw; flex: none; }
+  .bmain .bbtns { margin-top: .4cqw; }
+  .bwin { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqw; background: radial-gradient(closest-side, rgba(23,18,14,.92), rgba(23,18,14,.75)); animation: ifade .5s ease-out both; }
+  .bwin b { font: 400 4.2cqw/1.1 var(--head); text-transform: uppercase; letter-spacing: .03em; color: #FFF6DC; text-shadow: 0 0 2.4cqw rgba(232,169,74,.6); animation: bpop .7s cubic-bezier(.3,1.5,.5,1) both; }
+  .bwin .bwhy { margin: 0; max-width: 46cqw; text-align: center; font: 500 1.6cqw/1.45 var(--sans); color: #FFF6DC; animation: ifade .6s .35s ease-out both; }
+  .bwin small { font: 600 1.5cqw/1 var(--sans); color: #E8A94A; animation: ifade .6s .5s ease-out both; }
+  .bwin[hidden] { display: none; }
+  /* the reveal: the wolf fills the right of the stage, the words sit on the left */
+  .measure3d.bonus.reveal .m3bonus { opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .measure3d.bonus.reveal .m3view, .stage.m3story .measure3d.bonus.reveal .m3view { display: block; grid-area: auto; position: absolute; top: -4cqw; bottom: -1.4cqw; left: -3cqw; right: -3cqw; transform: none; opacity: 1; pointer-events: auto; animation: wrin 1s .15s ease-out both; }
+  .wreveal { position: absolute; left: 1cqw; top: 50%; width: 26cqw; transform: translateY(-50%); z-index: 4; display: flex; flex-direction: column; gap: 1.2cqw; color: #FFF6DC; }
+  .wreveal > * { animation: bin .6s cubic-bezier(.2,.8,.2,1) both; }
+  .wreveal > :nth-child(1) { animation-delay: 3.6s; } .wreveal > :nth-child(2) { animation-delay: 3.75s; } .wreveal > :nth-child(3) { animation-delay: 4.3s; } .wreveal > :nth-child(4) { animation-delay: 5.1s; } .wreveal > :nth-child(5) { animation-delay: 5.8s; } .wreveal > :nth-child(6) { animation-delay: 6.1s; }
+  .wreveal small { font: 700 1.05cqw/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #E8A94A; }
+  .wreveal b { font: 400 3.2cqw/1.08 var(--head); text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 0 2cqw rgba(232,169,74,.45); }
+  .wreveal p { margin: 0; font: 500 1.7cqw/1.45 var(--sans); }
+  .wreveal .wnext { font-size: 1.4cqw; color: #E8A94A; font-weight: 600; }
+  .wreveal p mark { background: none; color: #E8A94A; font-weight: 700; padding: 0; }
+  .wreveal .wask { font: italic 400 2.2cqw/1.2 var(--head); color: #FFF6DC; }
+  .wreveal .bbtns { margin-top: .6cqw; }
+  @keyframes wrin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  .reduce-motion .wreveal > * { animation: none; }
+  @keyframes bpop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  .stage.m3story .measure3d.bonus .m3view, .stage.m3story .m3bonus .bdone { display: none; }
+  .bscene.mini .bb.sac { width: 9%; } .bscene.mini .bb.ver { width: 8%; }
+  .bscene.mini { height: 12.5cqw; margin-bottom: 1.6cqw; cursor: default; }
+  .bscene.mini .bpel { left: 50%; top: 12%; width: 40%; }
   .bmain small { font: 700 1.05cqw/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #E8A94A; }
-  .bmain h3 { margin: .7cqw 0 1.3cqw; font: 400 2.6cqw/1.08 var(--head); text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 .2cqw 1cqw rgba(0,0,0,.5); }
+  .bmain h3 { margin: .7cqw 0 1.6cqw; font: 400 2.6cqw/1.08 var(--head); text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 .2cqw 1cqw rgba(0,0,0,.5); }
   .bsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .9cqw; }
   .bsteps li { display: flex; align-items: center; gap: 1cqw; font: 600 1.3cqw/1.3 var(--sans); opacity: .5; cursor: pointer; transition: opacity .35s, transform .35s cubic-bezier(.3,1.4,.5,1); text-shadow: 0 .1cqw .6cqw rgba(0,0,0,.6); }
   .bsteps li b { flex: none; width: 2.5cqw; height: 2.5cqw; border-radius: 50%; display: grid; place-items: center; font: 700 1.2cqw/1 var(--sans); background: transparent; color: #FFF6DC; box-shadow: inset 0 0 0 .14cqw rgba(255,246,220,.7); transition: background .3s, color .3s, box-shadow .3s, transform .35s cubic-bezier(.3,1.6,.5,1); }
@@ -322,6 +351,135 @@
   .bbtns .btn.sel { transform: translateY(-.2cqw); box-shadow: 0 0 1.6cqw rgba(232,169,74,.55); }
   .bbtns .bskip { background: transparent; color: #FFF6DC; border-color: rgba(255,246,220,.6); font-weight: 600; }
   .reduce-motion .m3bonus *, .reduce-motion .measure3d .m3view { animation: none !important; transition: none !important; }
+  /* story mode: the arrow down to the real thing on the table */
+  .tcue[hidden] { display: none; }
+  .tcue { position: absolute; left: 50%; bottom: .8cqw; transform: translateX(-50%); z-index: 6; margin: 0; display: flex; flex-direction: column; align-items: center; gap: .4cqw; pointer-events: none; color: #E8A94A; animation: tcuein .6s .6s ease-out both; }
+  @keyframes tcuein { from { opacity: 0; transform: translate(-50%, 1cqw); } to { opacity: 1; transform: translate(-50%, 0); } }
+  /* story: the wolf's turn hint moves to the top so the table label has the bottom centre */
+  .story .m3view .m3hint { bottom: auto; top: .4cqw; }
+  .tcue span { font: 700 1.15cqw/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #FFF6DC; background: rgba(23,18,14,.78); border: .12cqw solid rgba(232,169,74,.6); padding: .55cqw 1cqw; border-radius: 2cqw; white-space: nowrap; }
+  .tcue svg { width: 1.8cqw; height: 2.3cqw; animation: tbob 1.2s ease-in-out infinite; }
+  @keyframes tbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(.6cqw); } }
+  .reduce-motion .tcue svg { animation: none; }
+  .tcue.toside { flex-direction: row; gap: .8cqw; }
+  .tcue.toside.right svg { transform: rotate(-90deg); animation: tside 1.2s ease-in-out infinite; }
+  .tcue.toside.left { flex-direction: row-reverse; } .tcue.toside.left svg { transform: rotate(90deg); animation: tsideL 1.2s ease-in-out infinite; }
+  @keyframes tside { 0%, 100% { transform: rotate(-90deg) translateY(0); } 50% { transform: rotate(-90deg) translateY(.6cqw); } }
+  @keyframes tsideL { 0%, 100% { transform: rotate(90deg) translateY(0); } 50% { transform: rotate(90deg) translateY(.6cqw); } }
+  .lidstep { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3cqw; align-items: center; }
+  .lidstep .lidph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1cqw; display: block; }
+  .lidtx h3 { margin: 0 0 1cqw; font: 400 2.8cqw/1.15 var(--head); text-transform: uppercase; letter-spacing: .02em; }
+  .lidtx p { margin: 0 0 2.4cqw; font: 500 1.6cqw/1.4 var(--sans); color: #5A5548; }
+  .film .fchoose { position: absolute; inset: 0; }
+  .film.shelf3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: saturate(1.02); }
+  /* the same soft vignette the films have */
+  .film.shelf3d::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 95% at 50% 55%, rgba(0,0,0,0) 55%, rgba(12,6,1,.45) 100%); }
+  .film.shelf3d .fchoose { pointer-events: none; opacity: 0; transition: opacity .5s; } .film.shelf3d .fchoose.on { opacity: 1; } .film.shelf3d .fchoose.on .fpick { pointer-events: auto; }
+  .film.shelf3d .fchoose.done { opacity: 0; } .film.shelf3d .fcap { bottom: 1.6cqw; }
+  .film.shelf3d .fhint { bottom: auto; top: 2.2cqw; }
+  .film.choosing .fhint { bottom: auto; top: 2.2cqw; } .film.choosing .fcap { bottom: 1.2cqw; background: rgba(23,18,14,.82); padding: .7cqw 1.6cqw; border-radius: 2cqw; font-size: 1.6cqw; white-space: nowrap; }
+  .film .fbox { position: absolute; width: 15%; height: 15%; transform: translate(-50%, -50%); border: .22cqw solid #E8A94A; border-radius: .4cqw; transition: top .35s cubic-bezier(.3,1.3,.5,1), left .35s, width .35s, height .35s; box-shadow: 0 0 2.4cqw rgba(232,169,74,.7), inset 0 0 1.6cqw rgba(232,169,74,.35); transition: top .35s cubic-bezier(.3,1.3,.5,1), left .35s; pointer-events: none; }
+  .film .fpick { position: absolute; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: .3cqw; padding: .7cqw 1.3cqw; border-radius: .6cqw; border: .14cqw solid rgba(255,246,220,.5); background: rgba(23,18,14,.72); color: #FFF6DC; font: italic 500 1.7cqw/1 var(--head); cursor: pointer; transition: background .2s, border-color .2s, transform .25s; }
+  .film .fpick i { font: 700 .9cqw/1 var(--sans); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: #E8A94A; }
+  .film .fpick.sel { background: #E8A94A; border-color: #E8A94A; color: #2B2A27; transform: translateY(-50%) scale(1.06); }
+  .film .fpick.sel i { color: #612826; }
+  .film .fpick.nope { animation: fnope .45s ease; }
+  @keyframes fnope { 0%, 100% { margin-left: 0; } 20% { margin-left: -1cqw; } 40% { margin-left: 1cqw; } 60% { margin-left: -.6cqw; } 80% { margin-left: .6cqw; } }
+  .film .fchoose.done { opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .film::after { content: ''; position: absolute; inset: 0; background: rgba(10,7,5,.72); opacity: 0; transition: opacity .6s; pointer-events: none; }
+  .film.dim::after { opacity: 1; }
+  .film .fbig { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2cqw; text-align: center; font: 400 3.6cqw/1.15 var(--head); text-transform: uppercase; letter-spacing: .03em; color: #FFF6DC; opacity: 0; }
+  .film .fbig.on { animation: bpop .6s cubic-bezier(.3,1.4,.5,1) both; opacity: 1; }
+  .film.dim .fhint { z-index: 3; }
+  .film .fbig .fsub { display: block; margin-top: 1cqw; font: 600 1.6cqw/1 var(--sans); letter-spacing: .04em; text-transform: none; color: #E8A94A; }
+  .film .fbig.side svg { display: none; }
+  .film .fbig .fside { color: #FFF6DC; } .film .fbig.side { font-size: 4cqw; }
+  .film .fbig svg { width: 3cqw; height: 4cqw; color: #E8A94A; animation: tbob 1.1s ease-in-out infinite; }
+  /* story: the emails fill the screen on their own: no title, dots or sticker */
+  .stage.focus .ttl, .stage.focus .dots, .stage.focus .sticker, .stage.focus .hdrl > b { opacity: 0; pointer-events: none; }
+  .stage.focus .hdr { border-bottom-color: transparent; }
+  .stage.focus .card { left: 0; right: 0; top: 0; bottom: 0; margin: auto; width: 70cqw; height: fit-content; font-size: 1.15em; padding: 3.4cqw 3.8cqw; box-shadow: 0 2cqw 6cqw rgba(0,0,0,.55); }
+  .stage.focus .card p { font-size: 1.75cqw; line-height: 1.6; }
+  .stage.focus .card .fld { font-size: 1.35cqw; }
+  /* story: the workstation sits in the same warm dark light as the 3D scenes */
+  .stage.warm .bg { background: radial-gradient(75% 80% at 50% 62%, #5c3518 0%, #2e190a 50%, #160c04 100%); }
+  .stage.warm .scrim { background: radial-gradient(120% 95% at 50% 55%, rgba(0,0,0,0) 55%, rgba(12,6,1,.5) 100%); }
+  .stage.warm .card { background: transparent; box-shadow: none; padding: 0; }
+  .stage.warm .st3 figcaption { color: #FFF6DC; font-size: 1.8cqw; text-shadow: 0 .1cqw .6cqw rgba(0,0,0,.5); }
+  .stage.warm .ph3 { border: 0; border-radius: 1cqw; box-shadow: 0 1.4cqw 3.4cqw rgba(0,0,0,.55); }
+  .stage.warm .foot .btn, .stage.warm .lidtx .btn { background: #FFF6DC; color: #2B2A27; border-color: #FFF6DC; }
+  .stage.warm .kcap { color: rgba(255,246,220,.65); }
+  /* story: the publish page in the warm style, a heading and three photo steps side by side */
+  .stage.pubstory .ttl, .stage.pubstory .dots, .stage.pubstory .sticker, .stage.pubstory .hdrl > b { opacity: 0; pointer-events: none; }
+  .stage.pubstory .hdr { border-bottom-color: transparent; }
+  .stage.pubstory .card { left: 0; right: 0; top: 0; bottom: 0; margin: auto; width: 84cqw; height: fit-content; color: #FFF6DC; }
+  .pubs .pubhd { text-align: center; margin-bottom: 3cqw; }
+  .pubs h3 { margin: 0 auto; max-width: 56cqw; font: 400 3.2cqw/1.12 var(--head); text-transform: uppercase; letter-spacing: .02em; color: #FFF6DC; text-shadow: 0 .2cqw 1.2cqw rgba(0,0,0,.5); text-wrap: balance; }
+  .pubs ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
+  .pubs li { position: relative; display: flex; flex-direction: column; gap: 1.4cqw; animation: bin .6s cubic-bezier(.2,.8,.2,1) both; }
+  .pubs li:nth-child(2) { animation-delay: .12s; } .pubs li:nth-child(3) { animation-delay: .24s; }
+  .pubs .pph { aspect-ratio: 4 / 3; border-radius: 1cqw; overflow: hidden; box-shadow: 0 1.4cqw 3.4cqw rgba(0,0,0,.55); }
+  .pubs .pph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pubs li > b { position: absolute; left: 1cqw; top: 1cqw; width: 3.4cqw; height: 3.4cqw; border-radius: 50%; background: #E8A94A; color: #2B2A27; display: grid; place-items: center; font: 700 1.6cqw/1 var(--sans); box-shadow: 0 .3cqw 1cqw rgba(0,0,0,.4); }
+  .pubs li p { margin: 0; font: 600 1.6cqw/1.38 var(--sans); color: #FFF6DC; text-wrap: balance; text-shadow: 0 .1cqw .6cqw rgba(0,0,0,.5); }
+  .pubs .pubwhy { margin: 2.6cqw 0 0; text-align: center; font: 500 1.35cqw/1.4 var(--sans); color: rgba(255,246,220,.7); }
+  .stage.pubstory .foot { justify-content: center; margin-top: 2cqw; }
+  /* the chart in the story: same warm room as the publish page, cream dots and amber accents, no card */
+  .stage.pilestory .ttl, .stage.pilestory .dots, .stage.pilestory .sticker, .stage.pilestory .hdrl > b { opacity: 0; pointer-events: none; }
+  .stage.pilestory .hdr { border-bottom-color: transparent; }
+  .stage.pilestory .card.pilecard { left: 0; right: 0; top: 0; bottom: 0; margin: auto; width: 84cqw; height: fit-content; padding: 0; gap: 1.4cqw; justify-content: flex-start; color: #FFF6DC; }
+  .pilehd { text-align: center; animation: bin .6s cubic-bezier(.2,.8,.2,1) both; }
+  .pilehd h3 { margin: 0 auto; max-width: 60cqw; font: 400 2.8cqw/1.12 var(--head); text-transform: uppercase; letter-spacing: .02em; color: #FFF6DC; text-shadow: 0 .2cqw 1.2cqw rgba(0,0,0,.5); text-wrap: balance; }
+  .stage.pilestory .card.pilecard .chart > svg { width: 80%; max-height: 31cqw; }
+  .stage.pilestory .card.pilecard #fact { color: rgba(255,246,220,.85); font-size: 1.5cqw; min-height: 2.2em; display: flex; align-items: center; justify-content: center; }
+  .stage.pilestory #fact .key b { color: #FFF6DC; }
+  .stage.pilestory #fact .kd { background: #F3DDB0; } .stage.pilestory #fact .kl2 { background: rgba(243,221,176,.22); }
+  .stage.pilestory #fact .kw { background: #E8A94A; box-shadow: inset 0 0 0 .22cqw #FFF6DC; }
+  .stage.pilestory .foot { justify-content: center; margin-top: .6cqw; }
+  .stage.pilestory .pilehint { position: static; justify-content: center; color: rgba(255,246,220,.7); }
+  .stage.pilestory .pilehint svg.kt { color: #E8A94A; }
+  .stage.pilestory .pilehint[hidden] { display: flex; visibility: hidden; }
+  /* story: the measure screen, steps 1 and 2 side by side on top, the wolf below */
+  .stage.m3story .card.measure3d { left: 3cqw; right: 3cqw; top: 6.4cqw; bottom: 1.4cqw; width: auto; height: auto; margin: 0; padding: 0; background: transparent; box-shadow: none; font-size: inherit;
+    grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; }
+  .stage.m3story .m3side { grid-column: 1 / -1; grid-row: 1; padding: 0; }
+  .stage.m3story .m3side ol { flex-direction: row; justify-content: center; gap: 8cqw; height: auto; }
+  .stage.m3story .m3side li { flex: 0 0 26cqw; grid-template-columns: 3cqw 1fr; row-gap: 1.1cqw; align-content: start; }
+  .stage.m3story .m3side p { font-size: 1.45cqw; line-height: 1.35; text-align: left; }
+  .stage.m3story .m3side .m3img, .stage.m3story .m3side li:first-child .m3img { grid-column: 1 / -1; width: 100%; justify-self: start; aspect-ratio: 16 / 10; height: auto; box-shadow: 0 1cqw 2.6cqw rgba(0,0,0,.5); border-radius: .8cqw; }
+  .stage.m3story .m3view { grid-column: 1 / -1; grid-row: 2; }
+  .stage.m3story .m3bar { position: absolute; right: 0; bottom: 0; }
+  .stage.m3story .m3view .m3hint { top: auto; bottom: .4cqw; left: 3cqw; transform: none; }
+  .stage.m3story .m3key { top: .6cqw; left: 1cqw; }
+  .stage.warm .lidtx h3 { color: #FFF6DC; text-shadow: 0 .2cqw 1cqw rgba(0,0,0,.5); }
+  .stage.warm .lidstep .lidph { box-shadow: 0 1.4cqw 3.4cqw rgba(0,0,0,.55); }
+  .lideye { display: block; margin-bottom: 1cqw; font: 700 1.05cqw/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #E8A94A; }
+  /* story: the email types itself */
+  .card p .tcaret { display: inline-block; width: .12cqw; height: 1.15em; margin-left: .1cqw; vertical-align: -.2em; background: #612826; animation: tcaret .9s steps(2) infinite; }
+  .card p .tpend { display: none; }
+  @keyframes tcaret { 50% { opacity: 0; } }
+  .card .foot.waiting { opacity: 0; transform: translateY(.6cqw); pointer-events: none; }
+  .card .foot { transition: opacity .6s ease, transform .6s ease; }
+  /* story films */
+  .film { position: absolute; inset: 0; z-index: 40; background: #050403; overflow: hidden; opacity: 0; transition: opacity .5s ease; }
+  .film.in { opacity: 1; }
+  .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+  .film video.live { opacity: 1; }
+  .film.out { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+  .film.closing .fcap, .film.closing .fbig, .film.closing .fhint, .film.closing .fsign, .film.closing .fskip { opacity: 0 !important; transition: opacity .4s; }
+  .film .fcap { position: absolute; left: 50%; bottom: 6cqw; transform: translateX(-50%); max-width: 62cqw; margin: 0; text-align: center; font: 500 2cqw/1.4 var(--sans); color: #FFF6DC; text-shadow: 0 .15cqw 1cqw rgba(0,0,0,.85); opacity: 0; transition: opacity .5s; }
+  .film .fcap.on { opacity: 1; animation: fcapin .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fcapin { from { opacity: 0; transform: translate(-50%, .8cqw); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .film .fcap mark { background: #E8A94A; color: #2B2A27; padding: 0 .35cqw; border-radius: .2cqw; }
+  .film .ftitle { position: absolute; left: 0; right: 0; top: 7cqw; margin: 0; text-align: center; font: 400 4.6cqw/1.1 var(--head); text-transform: uppercase; letter-spacing: .03em; color: #FFF6DC; text-shadow: 0 .3cqw 2cqw rgba(0,0,0,.7); opacity: 0; transition: opacity .6s; }
+  .film .ftitle.on { opacity: 1; } .film .ftitle span { display: inline-block; opacity: 0; }
+  .film .ftitle.on span { animation: fwrite .25s ease-out both; animation-delay: calc(var(--i) * 55ms); }
+  @keyframes fwrite { from { opacity: 0; transform: translateY(.4cqw); filter: blur(.2cqw); } to { opacity: 1; transform: none; filter: none; } }
+  .film .fsign { position: absolute; left: 0; right: 0; top: 3.2cqw; margin: 0; text-align: center; font: 400 3cqw/1 var(--head); letter-spacing: .14em; text-transform: uppercase; color: #FFF6DC; text-shadow: 0 0 1.6cqw rgba(232,169,74,.55); opacity: 0; transition: opacity 1s; }
+  .film .fsign.on { opacity: 1; }
+  .film .fhint { position: absolute; left: 50%; bottom: 13cqw; transform: translateX(-50%); margin: 0; display: flex; align-items: center; gap: 1cqw; padding: .9cqw 1.6cqw .9cqw 1.1cqw; border-radius: 3cqw; background: rgba(23,18,14,.75); border: .14cqw solid rgba(232,169,74,.75); font: 700 1.4cqw/1 var(--sans); letter-spacing: .06em; color: #FFF6DC; animation: m3lit 1.4s ease-out infinite; }
+  .film .fhint svg.kt { width: 2.6cqw; height: 2.6cqw; color: #E8A94A; animation: kturn 1.6s ease-in-out infinite; }
+  .film .fskip { position: absolute; right: 2cqw; bottom: 1.6cqw; margin: 0; font: 600 1cqw/1 var(--sans); color: rgba(255,246,220,.45); }
   .lbox { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4cqw; background: rgba(15,11,8,.86); animation: ifade .35s ease-out both; cursor: pointer; }
   .lbox img { height: 70%; max-width: 80%; object-fit: contain; border-radius: 1cqw; box-shadow: 0 1cqw 4cqw rgba(0,0,0,.6); animation: lbin .45s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes lbin { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -512,7 +670,12 @@
   // Features that can be switched on or off. fitBones (OFF): step 3 on the measure screen, "Try fitting bones together",
   // which opens the fitting screen (photo + 1:30 timer). To turn it off, set FIT_BONES_ON to false; ?fit=0 / ?fit=1 in the address overrides it.
   var FIT_BONES_ON = false;
-  var FEATURES = { fitBones: /[?&]fit=1\b/.test(location.search) ? true : /[?&]fit=0\b/.test(location.search) ? false : FIT_BONES_ON };
+  // story: the Blender films (video/prologue.mp4, video/doors.mp4) around the emails. Preview with ?story=1; turn on for everyone with STORY_ON = true.
+  var STORY_ON = false;
+  // where the real publishing board stands, seen from the booth: 'right' or 'left' (try ?board=left)
+  var BOARD_SIDE = /[?&]board=left\b/.test(location.search) ? 'left' : /[?&]board=right\b/.test(location.search) ? 'right' : 'right';
+  var FEATURES0 = { story: /[?&]story=1\b/.test(location.search) ? true : /[?&]story=0\b/.test(location.search) ? false : STORY_ON, fitBones: /[?&]fit=1\b/.test(location.search) ? true : /[?&]fit=0\b/.test(location.search) ? false : FIT_BONES_ON };
+  var FEATURES = FEATURES0; if (FEATURES0.story) document.documentElement.classList.add('story'); if (FEATURES.story && !/[?&]fit=0\b/.test(location.search)) FEATURES.fitBones = true; // the story includes fitting the bones
   if (reduce) document.documentElement.classList.add('reduce-motion');
   // Wheel input in pixels, the same scale on every OS and device: a Windows mouse notch (~100 px, or 3 lines in
   // Firefox) and a Mac trackpad swipe (many small events) now move things by how far you actually scrolled.
@@ -560,7 +723,7 @@
   var MEAN = 104.9, SD = 6.64;
   // There is one replica, so one range is right: its pelvis measures over 110 mm across the hip bones (index 3).
   var TRUE_RANGE = 3;
-  var ranges = [{ t: 'under 90 mm', mid: 85 }, { t: '90 to 100', mid: 95 }, { t: '100 to 110', mid: 105 }, { t: 'over 110', mid: 115 }];
+  var ranges = [{ t: 'under 9 cm', mid: 85 }, { t: '9 to 10 cm', mid: 95 }, { t: '10 to 11 cm', mid: 105 }, { t: 'over 11 cm', mid: 115 }]; // shown in cm; mid values stay in mm for the chart
   var titles = [
     ['Write to the museum', 'Read the email, then send it.'],
     ['You got a response!', 'The museum has answered.'],
@@ -596,21 +759,18 @@
   // everything on one page: the demo, the big photo of the fitted bones and the clock, which starts as soon as the stage opens
   var BONUS_HTML = '<div class="m3bonus" id="m3bonus">' +
     '<p class="bdone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8A94A"/><path d="M6.5 12.5l3.6 3.4 7.4-8" fill="none" stroke="#2B2A27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pelvis measured</p>' +
-    '<div class="bmain"><h3>See how the bones fit in the pelvis</h3>' +
-      '<div class="bscene" id="bscene" data-s="box" role="img" aria-label="Demo: the two other bones come out of the box and fit into the pelvis">' +
+    '<div class="bmain">' +
+      '<div class="bscene mini" id="bscene" data-s="box" role="img" aria-label="Demo: the two small bones come out of the box onto the table">' +
         '<img class="bpel" src="images/bones/pelvis.png" alt="" draggable="false">' +
         '<img class="bb sac" src="images/bones/sacrum.png" alt="" draggable="false"><img class="bb ver" src="images/bones/vertebra.png" alt="" draggable="false">' +
-        '<div class="bbox"><i class="blid"></i><b>Box 2</b></div>' +
-        '<span class="bglow"></span><span class="bok">It fits!</span><span class="breplay">Click to replay</span>' +
-      '</div>' +
-      '<ol class="bsteps"><li data-k="0"><b>1</b><span>Take the two small bones out of the box.</span></li>' +
-      '<li data-k="1"><b>2</b><span>Fit them into the pelvis.</span></li>' +
-      '<li data-k="2"><b>3</b><span>Check with the photo.</span></li></ol>' +
+        '<div class="bbox"><i class="blid"></i><b>Box 2</b></div></div>' +
+      '<p class="bline">Take the two small bones out of the box and fit them into the pelvis.</p>' +
+      '<p class="bmag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4v9a3 3 0 0 0 6 0V3h4v9a7 7 0 0 1-14 0z" fill="#E8A94A"/><path d="M5 3h4v3H5zM15 3h4v3h-4z" fill="#FFF6DC"/></svg>The magnets click when it&rsquo;s right.</p>' +
+      '<div class="bbtns">' + kbtn('It clicked!', 'data-act="fitok"') + '<button class="btn opt-b bskip" data-act="next">Skip</button></div>' +
     '</div>' +
     '<div class="bside"><div class="m3timer" id="m3timer" role="timer" aria-live="off"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,246,220,.18)" stroke-width="4"/><circle class="tr" cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg><b id="m3time">1:30</b><small id="m3tl">time left</small></div>' +
       '<figure class="bphoto" id="bphoto"><img src="images/measure/fitted-bones.jpg" alt="The printed hip bones and sacrum fitted together" draggable="false"><figcaption>How they fit</figcaption></figure>' +
-      '<div class="bbtns">' + kbtn('Done fitting', 'data-act="next"') + '</div>' +
-    '</div></div>';
+    '</div><div class="bwin" id="bwin" hidden><b>You rebuilt a wolf&rsquo;s hips.</b><p class="bwhy">Like an osteologist, you have studied how the pelvis, sacrum and tail bones fit together: the anatomy of a wolf&rsquo;s hips.</p><small>Now put the bones back in the box.</small></div></div>';
   function bonusStep(k) { stage.querySelectorAll('.bsteps li').forEach(function (li, n) { li.classList.toggle('on', n === k); li.classList.toggle('past', n < k); }); }
   function bonusClear() { bonusT.forEach(clearTimeout); bonusT = []; }
   function bonusAt(ms, fn) { bonusT.push(setTimeout(function () { if (bonusOn && cur === 6) fn(); }, ms)); }
@@ -640,19 +800,46 @@
   function enterBonus() {
     var card = $('#card'); if (!card || bonusOn) return; bonusOn = true; bonusPass = 0; m3dismiss();
     card.classList.add('bonus'); card.insertAdjacentHTML('beforeend', BONUS_HTML);
+    var tcb = $('#tcue'); if (tcb) tcb.hidden = true; // the instruction already says where the bones are
     var h = stage.querySelector('.ttl h2'); if (h) { h.classList.add('swap'); setTimeout(function () { h.textContent = 'Bonus: fit the bones'; h.classList.remove('swap'); }, 260); }
-    SND.whoosh();
     var bx = $('#m3bonus');
     bx.querySelectorAll('.bsteps li').forEach(function (li) { li.addEventListener('click', function () { bonusPlay(+li.dataset.k); }); });
-    $('#bscene').addEventListener('click', function () { bonusPlay(0); });
+    var bsc = $('#bscene'); if (bsc) bsc.addEventListener('click', function () { bonusPlay(0); });
     opts = [].slice.call(bx.querySelectorAll('.opt-b')); sel = 0; markSel();
-    bonusT.push(setTimeout(function () { if (bonusOn) bonusPlay(0); }, 700));
+    // a short loop: the two small bones lift out of Box 2 and land on the table beside the pelvis
+    var cyc = function () { var sc = $('#bscene'); if (!bonusOn || !sc) return;
+      sc.classList.add('jump'); sc.dataset.s = 'box'; void sc.offsetWidth; sc.classList.remove('jump');
+      bonusAt(500, function () { sc.dataset.s = 'up'; }); bonusAt(1400, function () { sc.dataset.s = 'table'; });
+      bonusAt(3600, function () { sc.dataset.s = 'gone'; }); bonusAt(4100, cyc); };
+    if (!reduce) bonusT.push(setTimeout(cyc, 700)); else { var sc0 = $('#bscene'); if (sc0) sc0.dataset.s = 'table'; }
     m3Timer();
+  }
+  // after the bones click together: the 3D wolf comes back big, close on the glowing pelvis, then pulls back to the whole skeleton
+  // the reveal's sound: a quiet night forest under the wolf's howl; both fade out when the visitor moves on
+  var howl = null, forest = null, FOREST_VOL = 0.28, HOWL_VOL = 0.6;
+  function fadeAudio(a, to, ms, then) { if (!a) return; var from = a.volume, t0 = performance.now(), iv = setInterval(function () { var k = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(iv); if (then) then(); } }, 40); }
+  function startForest() { if (/[?&]mute=1/.test(location.search)) return; if (!forest) { forest = new Audio('audio/night-forest.mp3'); forest.loop = true; } forest.volume = 0; forest.currentTime = 0; forest.play().catch(function () {}); fadeAudio(forest, FOREST_VOL, 1500); }
+  function stopHowl() { var h = howl, f = forest; howl = null; if (h) fadeAudio(h, 0, 600, function () { h.pause(); }); if (f && !f.paused) fadeAudio(f, 0, 900, function () { f.pause(); }); }
+  function wolfReveal() {
+    var card = $('#card'); if (!card || !bonusOn) return; bonusClear();
+    card.classList.add('reveal');
+    var h = stage.querySelector('.ttl h2'); if (h) h.textContent = 'Part of the wolf';
+    card.insertAdjacentHTML('beforeend', '<div class="wreveal" id="wreveal"><small>It clicked!</small><b>You rebuilt a wolf&rsquo;s hips</b>' +
+      '<p>The <mark>pelvis</mark>, the <mark>sacrum</mark> and the <mark>tail bone</mark> you just fitted together sit right here, glowing in the wolf. They join its back legs to its spine, so every run and every leap starts here.</p>' +
+      '<p class="wask">Interesting, isn&rsquo;t it?</p>' +
+      '<p class="wnext">Now put the bones back in Box&nbsp;2.</p><div class="bbtns">' + kbtn('Go on', 'data-act="next"') + '</div></div>');
+    if (wolfCtl) wolfCtl.reveal();
+    camWhoosh();
+    startForest();
+    setTimeout(function () { if (bonusOn && cur === 6) howl = SFX('wolf-howl', HOWL_VOL); }, 600); // the wolf calls as it appears, over the forest
+    opts = [].slice.call(card.querySelectorAll('#wreveal .opt-b')); sel = 0; markSel();
   }
   function exitBonus() {
     var card = $('#card'), bx = $('#m3bonus'); if (!bonusOn) return; bonusOn = false; bonusClear(); clearInterval(m3Clock);
-    if (card) card.classList.remove('bonus'); if (bx) { bx.classList.add('out'); setTimeout(function () { bx.remove(); }, 350); }
+    var wr = $('#wreveal'); if (wr) wr.remove(); stopHowl();
+    if (card) card.classList.remove('bonus', 'reveal'); if (bx) { bx.classList.add('out'); setTimeout(function () { bx.remove(); }, 350); }
     var h = stage.querySelector('.ttl h2'); if (h) h.textContent = titles[6][0];
+    var tcr = $('#tcue'); if (tcr) tcr.hidden = false;
     opts = [].slice.call(stage.querySelectorAll('.m3bar .opt-b')); sel = 0; markSel();
   }
   var intro = false, introLeaving = false;
@@ -909,9 +1096,23 @@
     var box = new T.Box3().setFromObject(model), c = box.getCenter(new T.Vector3());
     model.position.set(-c.x, -box.min.y, -c.z);
     var pivot = new T.Group(); pivot.add(model); scene.add(pivot);
+    var sphere = new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere()); // centred on the turning axis, so it holds for every angle
+    // the centre of the highlighted pelvis bones, so the reveal can start close on them
+    var pelLocal = null; (function () { var sum = new T.Vector3(), v = new T.Vector3(), n = 0; model.updateMatrixWorld(true);
+      model.traverse(function (o) { if (!o.isMesh) return; var a = o.geometry.attributes._pelvis, ps = o.geometry.attributes.position; if (!a) return;
+        // the model is compressed: positions are stored as normalised integers, so scale them back before using them
+        var A = ps.array, q = !ps.normalized ? 1 : A instanceof Int16Array ? 1 / 32767 : A instanceof Uint16Array ? 1 / 65535 : A instanceof Int8Array ? 1 / 127 : A instanceof Uint8Array ? 1 / 255 : 1;
+        for (var i = 0; i < a.count; i += 3) if (a.getX(i) > 0.5) { v.fromBufferAttribute(ps, i).multiplyScalar(q).applyMatrix4(o.matrixWorld); sum.add(v); n++; } });
+      if (n) pelLocal = sum.divideScalar(n); })();
+    var baseDist = 1, rv = null, fitK = 1, shiftX = 0, sway = 0;
     var controls = new T.OrbitControls(camera, cvs);
     controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false; controls.enableZoom = false; controls.maxPolarAngle = Math.PI * 0.49;
-    controls.target.set(0, 0.5, 0); camera.position.set(2.15, 0.98, 0.84);
+    var VIEW = new T.Vector3(2.15, 0.48, 0.84).normalize();
+    function fitWolf() {
+      var r = sphere.radius * 0.97, vf = camera.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * camera.aspect);
+      var dist = r / Math.sin(Math.min(vf, hf)) * fitK;
+      baseDist = dist; controls.target.set(0, sphere.center.y, 0); camera.position.copy(VIEW).multiplyScalar(dist).add(controls.target);
+    }
     // it always turns slowly by itself; the knob, scroll or a drag takes over, and 0.9 s after the visitor stops
     // the slow turn eases back in from where they left it
     var AUTO = 0.12, yaw = 0, yawTarget = 0, idleUntil = 0, autoSpeed = AUTO, alive = true, last = performance.now(), t0 = last;
@@ -920,22 +1121,36 @@
     var dragging = false;
     controls.addEventListener('start', function () { dragging = true; touch(); });
     controls.addEventListener('end', function () { dragging = false; touch(); });
-    function resize() { var w = host.clientWidth || 800, h = host.clientHeight || 400; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    function resize() { var w = host.clientWidth || 800, h = host.clientHeight || 400; renderer.setSize(w, h, false); camera.aspect = w / h;
+      if (shiftX) camera.setViewOffset(w, h, -w * shiftX, 0, w, h); else camera.clearViewOffset(); // shiftX moves the wolf right, clear of the words
+      camera.updateProjectionMatrix(); fitWolf(); }
     window.addEventListener('resize', resize); resize();
     var rafId = 0;
     function frame(now) {
       if (!alive) return;
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       uniforms.uTime.value = (now - t0) / 1000;
-      if (!reduce && !dragging && now > idleUntil) { autoSpeed += (AUTO - autoSpeed) * (1 - Math.exp(-dt / 0.8)); yawTarget += dt * autoSpeed; }
+      if (sway) { if (!reduce && !dragging && now > idleUntil) yawTarget = sway + 0.32 * Math.sin((now - idleUntil) / 1000 * 0.5); } // the reveal: a gentle sway, so the glowing hips never turn away
+      else if (!reduce && !dragging && now > idleUntil) { autoSpeed += (AUTO - autoSpeed) * (1 - Math.exp(-dt / 0.8)); yawTarget += dt * autoSpeed; }
       yaw = reduce ? yawTarget : yaw + (yawTarget - yaw) * (1 - Math.exp(-dt / 0.18));
       pivot.rotation.y = yaw;
+      if (rv && pelLocal) { // reveal: close on the glowing pelvis, then ease back to the whole wolf
+        var k = Math.min(1, Math.max(0, (now - rv.t0) / rv.dur)), f = 1 - (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+        pivot.updateMatrixWorld(true);
+        var pw = pelLocal.clone().applyMatrix4(pivot.matrixWorld), dir = camera.position.clone().sub(controls.target).normalize();
+        controls.target.set(0, sphere.center.y, 0).lerp(pw, f);
+        camera.position.copy(controls.target).addScaledVector(dir, baseDist * (1 - 0.5 * f));
+        if (k >= 1) rv = null;
+      }
       controls.update(); renderer.render(scene, camera); rafId = requestAnimationFrame(frame);
     }
     rafId = requestAnimationFrame(frame);
     return {
       spin: function (amount) { yawTarget += amount; touch(); },
       setYaw: function (a) { yawTarget = a; touch(); },
+      resize: resize,
+      // side-on, so the hips show, and the slow turn waits until the camera has pulled back
+      reveal: function () { fitK = 0.76; shiftX = 0.16; resize(); var n = performance.now(); yaw = yawTarget = sway = Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI || 1e-6; autoSpeed = 0; idleUntil = n + 4400; if (!reduce) rv = { t0: n + 1400, dur: 2800 }; },
       dispose: function () {
         alive = false; cancelAnimationFrame(rafId); window.removeEventListener('resize', resize); controls.dispose();
         mat.dispose(); floor.geometry.dispose(); floor.material.dispose(); try { renderer.dispose(); } catch (e) {}
@@ -1111,21 +1326,29 @@
     // measure: numbered steps on a dark panel, the 3D skeleton (the knob turns it), then press the knob when done
     if (i === 6) return '<div class="m3side"><ol>' +
         '<li><span class="num">1</span><p>Use the scale to measure the points marked in green</p><div class="m3img">' + photo('images/measure/pelvis-top.jpg', 'The pelvis seen from above') + PELVIS_MARKS + '</div></li>' +
-        '<li><span class="num">2</span><p>Write the measurement in mm on the sticky note.</p><div class="m3img">' + photo('images/measure/sticky-note.jpg', 'Writing the measurement on a sticky note') + '</div></li>' +
+        '<li><span class="num">2</span><p>Write the measurement in cm on the sticky note.</p><div class="m3img">' + photo('images/measure/sticky-note.jpg', 'Writing the measurement on a sticky note') + '</div></li>' +
       '</ol></div>' +
-      '<div class="m3view" id="m3view"><span class="m3key"><i></i>Pelvis</span>' + (reduce ? '' : '<div class="m3intro" id="m3intro" aria-hidden="true">' + TURNTIP + '<p class="m3it">' + 'Turn the knob'.split('').map(function (c, n) { return '<span style="--i:' + n + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join('') + '</p><small>to rotate the wolf</small></div>') + '<span class="m3hint" id="m3hint">' + TURNTIP + 'Turn the knob to rotate the wolf</span></div>' +
+      '<div class="m3view" id="m3view"><span class="m3key"><i></i>Pelvis</span>' + '<span class="m3hint lit" id="m3hint">' + TURNTIP + 'You can turn the knob to rotate the wolf</span></div>' +
       '<div class="m3bar">' + kbtn('Done measuring', FEATURES.fitBones ? 'data-act="bonus"' : 'data-act="next"') + '</div>';
     // how wide is it: one cream panel over the whole screen; the knob chooses, a press selects
     if (i === 7) return '<div class="rq"><p id="wsq"><b>How wide is it?</b> Pick the range your measurement lies in</p><div class="row" id="ranges">' + ranges.map(function (r, n) { return '<button class="btn alt opt-r" data-range="' + n + '">' + r.t + '</button>'; }).join('') + '</div><p class="knobtip">' + TURNTIP + 'Turn the knob to choose, press it to pick</p><button class="backbtn" type="button" data-act="back" aria-label="Back to the previous screen">&lsaquo; Back</button>' + '</div>';
-    if (i === 8) return '<div class="chart"><svg id="pile" viewBox="0 -4 760 322" role="img" aria-label="Your wolf dropped into a cluster of adult male wolf pelvis widths"></svg></div>' +
+    if (i === 8) return (FEATURES.story ? '<div class="pilehd"><small class="lideye">Your result</small><h3>' + pileVerdict() + '</h3></div>' : '') + '<div class="chart"><svg id="pile" viewBox="0 -4 760 ' + (FEATURES.story ? 262 : 322) + '" role="img" aria-label="Your wolf dropped into a cluster of adult male wolf pelvis widths"></svg></div>' +
       '<p class="muted" id="fact"></p><p class="knobtip pilehint" id="pilehint" hidden>' + TURNTIP + 'Turn the knob to explore the ranges</p><div class="foot">' + kbtn('Publish your reading', 'data-act="next"') + '</div>';
+    if (i === 9 && FEATURES.story) return '<div class="lidstep">' + photo('images/workstation/box-closed.jpg', 'The closed wooden box on the table', 'lidph') +
+      '<div class="lidtx"><small class="lideye">Fire protocol</small><h3>Put the bones in your box and close the lid.</h3>' + kbtn('The lid is on', 'data-act="fire"') + '</div></div>';
     if (i === 9) return '<div class="row put"><div class="tbl2"><div class="pbox" id="pbox"><i class="lid"></i><b>Box 2</b></div><div class="items bones" id="items">' + BONES + '</div></div>' +
       '<div class="door dshelf shelf2" id="door">' + [['Ursus arctos', ''], ['Canis lupus', ' slot2'], ['Vulpes vulpes', '']].map(function (b, n) {
         return '<div class="bx2' + b[1] + '"' + (b[1] ? ' id="slot"' : '') + '><span class="cb"></span><span class="pill">' + b[0] + '</span></div>'; }).join('') + '<div class="leaf l" id="dl"><i class="cr"><b></b></i></div><div class="leaf r" id="dr"><i class="cr"><b></b></i></div></div></div>' +
       '<div class="foot sidefoot"><div class="fp"><b class="fpt"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.5c.6 3.2 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.3 1.2-3.7 2.3-4.8.2 1.6 1 2.6 2 3 0-2.9-.6-5.6.5-8.2z\" fill=\"currentColor\"/></svg>3 steps</b><ol><li id="fp1" class="now">Bones in the box</li><li id="fp2">Box on the shelf</li><li id="fp3">Door closed</li></ol></div><p id="cmsg" class="msg" hidden></p>' + kbtn('Pack the bones', 'id="putbtn" data-act="put"') + '<span id="phint"></span></div>';
+    if (FEATURES.story) return '<div class="pubs"><div class="pubhd"><small class="lideye">Publish</small><h3>Now is your time to publish the measurement you just did.</h3></div><ol>' +
+        '<li><div class="pph"><img src="images/publish/take-note.jpg" alt="Hands with the pink sticky note that has the measurement on it"></div><b>1</b><p>Peel off the sticker with the measurement you wrote.</p></li>' +
+        '<li><div class="pph"><img src="images/publish/stick-note.jpg" alt="A sticky note pressed under an empty portrait circle"></div><b>2</b><p>Stick it under an empty portrait circle on the publishing board, on your ' + BOARD_SIDE + '.</p></li>' +
+        '<li><div class="pph"><img src="images/publish/draw-portrait.jpg" alt="A hand drawing a smiling face in the circle"></div><b>3</b><p>Draw your fun portrait in the circle.</p></li>' +
+      '</ol><p class="pubwhy">Research only counts when it is shared. Your reading joins everyone else&rsquo;s on the board.</p></div>' +
+      '<div class="foot">' + kbtn('Start again', 'data-act="restart"') + '</div>';
     return '<div class="pub"><ol>' +
         '<li><img src="images/publish/take-note.jpg" alt="Hands writing a measurement on a pink sticky note"><b>1</b><p>Take your sticky note with your measurement.</p></li>' +
-        '<li><img src="images/publish/stick-note.jpg" alt="A sticky note pressed under an empty portrait circle"><b>2</b><p>Stick it under an empty portrait circle on the publishing wall.</p></li>' +
+        '<li><img src="images/publish/stick-note.jpg" alt="A sticky note pressed under an empty portrait circle"><b>2</b><p>Stick it under an empty portrait circle on the publishing board' + (FEATURES.story ? ', on your ' + BOARD_SIDE : '') + '.</p></li>' +
         '<li><img src="images/publish/draw-portrait.jpg" alt="A hand drawing a smiling face in the circle"><b>3</b><p>Draw your fun portrait in the circle.</p></li>' +
       '</ol><div class="right"><div class="why"><small>Why publish?</small><h3>Research only counts when it is shared.</h3><p>Your reading joins everyone else&rsquo;s on the wall. Readings that agree can be trusted, and one that stands out gets measured again. That is how scientists check each other&rsquo;s work.</p></div><div class="wall" role="img" aria-label="Three hand-drawn portraits on the wall with their readings: about 105 mm, 104 mm and about 100 mm">' +
         '<figure><svg viewBox="0 0 100 100" role="img" aria-label="Portrait with big curly hair"><defs><clipPath id="pca"><circle cx="50" cy="50" r="45"/></clipPath></defs><circle cx="50" cy="50" r="45" fill="#F3E7C4"/><g clip-path="url(#pca)" stroke="#2B2A27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 104 Q18 84 50 82 Q82 84 84 104Z" fill="#FFF6DC"/><path d="M41 83 Q50 90 59 83" fill="none"/><circle cx="22" cy="50" r="10" fill="#2B2A27" stroke="none"/><circle cx="20" cy="38" r="10" fill="#2B2A27" stroke="none"/><circle cx="26" cy="26" r="11" fill="#2B2A27" stroke="none"/><circle cx="37" cy="17" r="11" fill="#2B2A27" stroke="none"/><circle cx="50" cy="14" r="12" fill="#2B2A27" stroke="none"/><circle cx="63" cy="17" r="11" fill="#2B2A27" stroke="none"/><circle cx="74" cy="26" r="11" fill="#2B2A27" stroke="none"/><circle cx="80" cy="38" r="10" fill="#2B2A27" stroke="none"/><circle cx="78" cy="50" r="10" fill="#2B2A27" stroke="none"/><circle cx="50" cy="26" r="16" fill="#2B2A27" stroke="none"/><path d="M30 46 Q28 62 34 72 Q41 82 50 82 Q59 82 66 72 Q72 62 70 46 Q70 30 50 30 Q30 30 30 46Z" fill="#FFF6DC"/><path d="M30 52 Q25 52 26 57 Q27 62 31 61 M70 52 Q75 52 74 57 Q73 62 69 61" fill="#FFF6DC"/><circle cx="33" cy="34" r="7" fill="#2B2A27" stroke="none"/><circle cx="44" cy="30" r="7" fill="#2B2A27" stroke="none"/><circle cx="56" cy="30" r="7" fill="#2B2A27" stroke="none"/><circle cx="67" cy="34" r="7" fill="#2B2A27" stroke="none"/><path d="M37 52 Q41 55 45 52 M55 52 Q59 55 63 52" fill="none"/><path d="M50 55 Q46 63 51 63" fill="none"/><path d="M42 68 Q50 76 58 68 Q50 71 42 68Z" fill="#2B2A27"/></g><circle cx="50" cy="50" r="45" fill="none" stroke="#E8A94A" stroke-width="5"/></svg><figcaption>about 105 mm</figcaption></figure>' +
@@ -1251,21 +1474,29 @@ void main(){
     if (crumpleCtl) { crumpleCtl.stop(); crumpleCtl = null; }
     if (bookCtl) { bookCtl.dispose(); bookCtl = null; }
     if (wolfCtl) { wolfCtl.dispose(); wolfCtl = null; }
-    confirming = false; putStep = 0; lbOpen = false; clearInterval(m3Clock); bonusOn = false; bonusClear();
+    confirming = false; putStep = 0; lbOpen = false; clearInterval(m3Clock); bonusOn = false; bonusClear(); stopHowl();
     bookToken++;
     var t = titles[cur];
     var verdict = '';
     if (cur === 8) { var z = (ranges[range].mid - MEAN) / SD, az = Math.abs(z); verdict = az <= 1 ? 'A typical male' : az <= 2 ? (z > 0 ? 'Bigger than most' : 'Smaller than most') : (z > 0 ? 'A very large pelvis' : 'A very small pelvis'); }
+    var keepFilms = [].slice.call(stage.querySelectorAll('.film'));
     stage.innerHTML = '<div class="bg"></div><div class="scrim"></div>' +
       stickerHTML(cur) +
       '<div class="hdr"><div class="hdrl"><b>Osteologia</b>' + (cur > 0 && cur !== 7 ? '<button class="backbtn" type="button" data-act="back" aria-label="Back to the previous screen">&lsaquo; Back</button>' : '') + '</div><div class="dots">' + ORDER.map(function (n) { return '<i class="' + (n === cur ? 'on' : '') + '"></i>'; }).join('') + '</div></div>' +
       '<div class="ttl"><h2>' + (t[0] || verdict) + '</h2><p>' + t[1] + '</p></div>' +
-      (cur === 2 ? '<div class="bookwrap" id="bookwrap"></div><div class="bookcta" id="bookcta" hidden>' + kbtn('Go to the shelf', 'data-act="next"') + '</div>' : '<div class="card' + (cur === 3 || cur === 4 ? ' doorcard' : cur === 9 ? ' doorcard putcard' : cur === 8 ? ' pilecard' : cur === 10 ? ' pubcard' : cur === 6 ? ' measure3d' : cur === 7 ? ' rangecard' : '') + '" id="card">' + body(cur) + '</div>');
+      (cur === 2 ? '<div class="bookwrap" id="bookwrap"></div><div class="bookcta" id="bookcta" hidden>' + kbtn('Go to the shelf', 'data-act="next"') + '</div>' : '<div class="card' + (cur === 3 || cur === 4 ? ' doorcard' : cur === 9 && !FEATURES.story ? ' doorcard putcard' : cur === 8 ? ' pilecard' : cur === 10 ? ' pubcard' : cur === 6 ? ' measure3d' : cur === 7 ? ' rangecard' : '') + '" id="card">' + body(cur) + '</div>');
     document.querySelectorAll('#steps button').forEach(function (b, n) { b.setAttribute('aria-current', n === cur ? 'true' : 'false'); });
     var card = $('#card'), seamless = (lastCur === 3 && cur === 4); lastCur = cur;
     stage.classList.toggle('arrive', seamless);
     if (card && !seamless) spring(0, 1, 'wobbly', function (p) { card.style.opacity = Math.min(1, p * 1.6); card.style.transform = 'translateY(' + ((1 - p) * 60) + 'px) scale(' + (0.96 + 0.04 * p) + ')'; });
+    keepFilms.forEach(function (f) { stage.appendChild(f); });
     collect(); setup();
+    stage.classList.toggle('focus', FEATURES.story && (cur === 0 || cur === 1 || cur === 5 || cur === 9)); stage.classList.toggle('warm', FEATURES.story && (cur === 5 || cur === 6 || cur === 8 || cur === 9 || cur === 10)); stage.classList.toggle('pubstory', FEATURES.story && cur === 10); stage.classList.toggle('pilestory', FEATURES.story && cur === 8); stage.classList.toggle('m3story', FEATURES.story && cur === 6);
+    if (FEATURES.story && cur === 6) stage.classList.add('focus'); // emails: just the letter, nothing else on screen
+    if (FEATURES.story && cur === 0) typeEmail();
+    if (FEATURES.story && NEXT_FILM[cur]) preloadFilm(NEXT_FILM[cur]);
+    if (FEATURES.story && (cur === 1 || cur === 2)) loadShelf();
+    if (FEATURES.story && TABLE_CUE[cur]) stage.insertAdjacentHTML('beforeend', '<p class="tcue' + (cur === 10 ? ' toside ' + BOARD_SIDE : '') + '" id="tcue"><span>' + TABLE_CUE[cur] + '</span><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2v22M4 17l8 9 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>');
     
   }
 
@@ -1278,7 +1509,10 @@ void main(){
   }
   function withBack() {} // Back stays out of the knob's list (mouse only)
   function backIndex() { var b = stage.querySelector('.backbtn'); return b ? opts.indexOf(b) : -1; }
-  function goBack() { if (bonusOn) { exitBonus(); return; } if (cur <= 0) return; var p = prevOf(cur); if (p === 3) { crank = 0; $('#crank').value = 0; } go(p); }
+  function goBack() { if (bonusOn) { exitBonus(); return; } if (cur <= 0) return;
+    // story order: the workstation goes back to the live shelf (the old shelf and box screens are not part of the story)
+    if (FEATURES.story && cur === 5) { go(2); playShelfLive(false); return; }
+    if (FEATURES.story && (cur === 2 || cur === 3 || cur === 4)) { go(1); return; } var p = prevOf(cur); if (p === 3) { crank = 0; $('#crank').value = 0; } go(p); }
   function markSel() {
     opts.forEach(function (o, n) { o.classList.toggle('sel', n === sel); });
     if (cur === 4 || cur === 7) opts.forEach(function (o, n) { if (n === sel) bump(o); });
@@ -1316,7 +1550,8 @@ void main(){
       if (left <= 0) {
         clearInterval(m3Clock); box.classList.add('up'); $('#m3tl').textContent = "time's up";
         var lc = $('#lclose'); if (lc) lc.lastChild.textContent = "Time's up! Press the knob to go on";
-        var dk = stage.querySelector('#m3bonus .bbtns .kl'); if (dk) dk.textContent = "Time's up! Go on";
+        var dk = stage.querySelector('#m3bonus .bbtns .kl'); if (dk) { dk.textContent = 'Put them back'; dk.closest('button').dataset.act = 'next'; }
+        var bl = stage.querySelector('#m3bonus .bline'); if (bl) bl.innerHTML = '<b>Time&rsquo;s up!</b> Good try. Compare with the photo, then put the bones back in the box.';
         SND.done();
       }
     }, 250);
@@ -1351,8 +1586,16 @@ void main(){
 
   // ---------- bubble cluster (study measurements) with physics. Knob turn or scroll moves between the three views.
   var pileCtl = null;
+  // the headline on the chart: what the measurement says, in plain words
+  function pileVerdict() {
+    var z = (ranges[range].mid - MEAN) / SD, a = Math.abs(z);
+    return a <= 1 ? 'Your wolf is about average for an adult male' : a <= 2 ? (z > 0 ? 'Your wolf is bigger than most adult males' : 'Your wolf is smaller than most adult males') : (z > 0 ? 'Your wolf is far bigger than most adult males' : 'Your wolf is far smaller than most adult males');
+  }
   function buildPile() {
     var svg = $('#pile'), NS = 'http://www.w3.org/2000/svg', FONT = 'DM Sans, Arial, sans-serif';
+    // colours: the cream card version, or the warm story version (cream dots and amber accents on dark brown)
+    var C = FEATURES.story ? { dot: '#F3DDB0', ink: '#FFF6DC', line: '#FFF6DC', tick: 'rgba(255,246,220,.7)', cnt: 'rgba(255,246,220,.55)', hi: '#E8A94A', band: '#E8A94A', bandOp: .16, halo: '#24140a', wolfRim: '#FFF6DC', dim: .22, callFill: 'rgba(255,246,220,.06)', callRim: '#E8A94A', callInk: '#FFF6DC' }
+      : { dot: '#612826', ink: '#2B2A27', line: '#2B2A27', tick: '#5A5548', cnt: '#8A8470', hi: '#612826', band: '#AED0EA', bandOp: .4, halo: '#FFF6DC', wolfRim: '#2B2A27', dim: .28, callFill: '#F5EBC8', callRim: '#612826', callInk: '#2B2A27' };
     var X = function (v) { return 78 + (v - 85) * 16.4; }, FLOOR = 205, CY = 128, N = 100, bodies = [], phase = -1, alive = true, raf = 0, wolfB = null, timers = [], last = 0, acc = 0;
     function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
     function qn(p) { var lo = -6, hi = 6, m; for (var k = 0; k < 40; k++) { m = (lo + hi) / 2; var t = 1 / (1 + .2316419 * Math.abs(m)), d = .3989423 * Math.exp(-m * m / 2), q = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); (m > 0 ? 1 - q : q) < p ? lo = m : hi = m; } return (lo + hi) / 2; }
@@ -1363,36 +1606,45 @@ void main(){
     var bg = el('g', {});
     for (var i = 0; i < N; i++) {
       var v = MEAN + qn((i + .5) / N) * SD, r = 5.5 + Math.max(0, Math.min(1, (v - 88) / 34)) * 7, g = grp(v); cl[g]++;
-      var b = { x: 300 + rnd() * 160, y: -70 - rnd() * 330, vx: 0, vy: 0, r: r, m: r * r, g: g, v: v, el: el('circle', { r: r, fill: '#612826', opacity: 0 }, bg) };
+      var b = { x: 300 + rnd() * 160, y: -70 - rnd() * 330, vx: 0, vy: 0, r: r, m: r * r, g: g, v: v, el: el('circle', { r: r, fill: C.dot, opacity: 0 }, bg) };
       bodies.push(b);
     }
-    var lab0 = el('text', { x: 380, y: 132, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, 'letter-spacing': '.14em', fill: '#F5EBC8', stroke: '#2B2A27', 'stroke-width': 5, 'paint-order': 'stroke', 'font-family': FONT }); lab0.style.opacity = 0; lab0.style.transition = 'opacity .8s ease'; lab0.textContent = '100 ADULT MALES';
+    var lab0 = el('text', { x: 380, y: 132, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, 'letter-spacing': '.14em', fill: FEATURES.story ? C.hi : '#F5EBC8', stroke: FEATURES.story ? C.halo : '#2B2A27', 'stroke-width': 5, 'paint-order': 'stroke', 'font-family': FONT }); lab0.style.opacity = 0; lab0.style.transition = 'opacity .8s ease'; lab0.textContent = '100 ADULT MALES';
     var labs = el('g', {}); labs.style.opacity = 0; labs.style.transition = 'opacity 1.2s ease';
-    var bandG = el('g', {}, labs), bandR = el('rect', { y: 34, height: FLOOR - 34, fill: '#AED0EA', rx: 4 }, bandG); bandR.style.opacity = 0; bandR.style.transition = 'opacity 1s ease';
-    [90, 100, 110].forEach(function (t) { el('line', { x1: X(t), x2: X(t), y1: 34, y2: FLOOR, stroke: '#2B2A27', 'stroke-width': 1.2, 'stroke-dasharray': '4 4', opacity: .45 }, labs); });
-    el('line', { x1: 52, x2: X(126), y1: FLOOR + 1, y2: FLOOR + 1, stroke: '#2B2A27', 'stroke-width': 2 }, labs);
-    [90, 100, 110, 120].forEach(function (t) { el('line', { x1: X(t), x2: X(t), y1: FLOOR + 1, y2: FLOOR + 7, stroke: '#2B2A27', 'stroke-width': 2 }, labs); el('text', { x: X(t), y: FLOOR + 23, 'text-anchor': 'middle', 'font-size': 13, fill: '#5A5548', 'font-family': FONT }, labs).textContent = t; });
-    el('text', { x: X(103), y: FLOOR + 46, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, 'letter-spacing': '.08em', fill: '#2B2A27', 'font-family': FONT }, labs).textContent = 'WIDTH ACROSS THE TOP OF THE HIP BONES (MM)';
+    var bandG = el('g', {}, labs), bandR = el('rect', { y: 34, height: FLOOR - 34, fill: C.band, rx: 4 }, bandG); bandR.style.opacity = 0; bandR.style.transition = 'opacity 1s ease';
+    [90, 100, 110].forEach(function (t) { el('line', { x1: X(t), x2: X(t), y1: 34, y2: FLOOR, stroke: C.line, 'stroke-width': 1.2, 'stroke-dasharray': '4 4', opacity: FEATURES.story ? .3 : .45 }, labs); });
+    el('line', { x1: 52, x2: X(126), y1: FLOOR + 1, y2: FLOOR + 1, stroke: C.line, 'stroke-width': 2 }, labs);
+    [90, 100, 110, 120].forEach(function (t) { el('line', { x1: X(t), x2: X(t), y1: FLOOR + 1, y2: FLOOR + 7, stroke: C.line, 'stroke-width': 2 }, labs); el('text', { x: X(t), y: FLOOR + 23, 'text-anchor': 'middle', 'font-size': 13, fill: C.tick, 'font-family': FONT }, labs).textContent = t / 10; });
+    el('text', { x: X(103), y: FLOOR + 46, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, 'letter-spacing': '.08em', fill: C.ink, 'font-family': FONT }, labs).textContent = 'WIDTH ACROSS THE TOP OF THE HIP BONES (CM)';
     // one count per range, centred over it; the range being looked at is drawn bold in maroon
     var cntT = [[52, 90], [90, 100], [100, 110], [110, 126]].map(function (t, n) {
-      var e = el('text', { x: ((t[0] < 60 ? t[0] : X(t[0])) + X(t[1])) / 2, y: 18, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#5A5548', 'font-family': FONT }, labs); e.textContent = 'about ' + cl[n] + ' of 100 wolves'; return e;
+      var e = el('text', { x: ((t[0] < 60 ? t[0] : X(t[0])) + X(t[1])) / 2, y: 18, 'text-anchor': 'middle', 'font-size': 11.5, fill: C.cnt, 'font-family': FONT }, labs); e.textContent = 'about ' + cl[n] + ' of 100 wolves'; return e;
     });
-    function hiCount(k) { cntT.forEach(function (e, n) { var on = n === k; e.setAttribute('fill', on ? '#612826' : '#8A8470'); e.setAttribute('font-weight', on ? 800 : 400); e.setAttribute('font-size', on ? 13 : 11.5); }); }
+    function hiCount(k) { cntT.forEach(function (e, n) { var on = n === k; e.setAttribute('fill', on ? C.hi : C.cnt); e.setAttribute('font-weight', on ? 800 : 400); e.setAttribute('font-size', on ? 13 : 11.5); }); }
     svg.insertBefore(labs, bg);
     var fact = $('#fact'), mid = ranges[range].mid, rg = grp(mid);
     var BL = [82, 90, 100, 110], BR = [90, 100, 110, 127]; hiCount(rg); bandR.setAttribute('x', X(BL[rg])); bandR.setAttribute('width', X(BR[rg]) - X(BL[rg]));
     var z = (mid - MEAN) / SD, az2 = Math.abs(z);
     var where = az2 <= 1 ? 'in the average male range' : az2 <= 2 ? (z > 0 ? 'bigger than most males' : 'smaller than most males') : (z > 0 ? 'far bigger than most males' : 'far smaller than most males');
+    var keys2 = FEATURES.story ? '<span class="key"><i class="kd"></i><b>' + ranges[range].t.replace(/^./, function (c) { return c.toUpperCase(); }) + '</b></span><span class="key"><i class="kl2"></i>Other adult males</span><span class="key"><i class="kw"></i>Your wolf</span>' : null;
     var captions = ['Each circle is one adult male wolf. Bigger circle, wider hip bones.',
       'Now sorted by width, in the same ranges you measured with.',
-      '<span class="key"><i class="kd"></i><span><b>In your range (' + ranges[range].t + (rg === 0 ? '' : ' mm') + '):</b> about ' + cl[rg] + ' of 100 wolves</span></span>' +
+      '<span class="key"><i class="kd"></i><span><b>In your range (' + ranges[range].t + '' + '):</b> about ' + cl[rg] + ' of 100 wolves</span></span>' +
       '<span class="key"><i class="kl2"></i>Other adult males</span>' +
       '<span class="key"><i class="kw"></i>Your wolf</span>'];
-    var callout = null, still = false, quiet = 0, pending = false, ticks = 0, mv = 0, anim = null, wfr = null, wi = 0, wacc = 0;
-    // play: once settled, the knob walks a highlight across the four ranges and those circles hop; a click makes one circle jump
-    var hits = 0, ex = rg, hopping = false, RN = ['Under 90 mm', '90 to 100 mm', '100 to 110 mm', 'Over 110 mm'];
-    function hop(list, power) { list.forEach(function (b) { b.fixed = false; b.vy = -(power + Math.random() * 2.5); b.vx = (Math.random() - .5) * 1.6; }); bodies.forEach(function (b) { if (b.wolf) b.fixed = true; }); still = false; quiet = 0; ticks = 0; hopping = true; }
+    if (keys2) captions[2] = keys2;
+    // ---- gravity pile: position-based physics (Verlet). The dots pour out of the cluster one at a time, arc up and drop into their own range,
+    // bounce on the floor and stack. Once it has settled you can grab a dot and throw it, push dots with the cursor, or tap the floor.
+    var G = .3, BOUNCE = .36, WBOUNCE = .42, FRICT = .84, MAXV = 22;
+    var callout = null, pending = false, T = 0, phaseT = 0, queue = [], lastRel = 0, spawnAt = 0, calm = 0, asleep = false, hits = 0, lastHit = 0;
+    var wolfLanded = false, wolfCalm = 0, wolfT = 0, held = null, ptr = null, downAt = null, moved = 0;
+    bodies.forEach(function (b) { b.px = b.x; b.py = b.y; });
+    var hits0 = 0, ex = rg, RN = ['Under 9 cm', '9 to 10 cm', '10 to 11 cm', 'Over 11 cm'];
+    function wake() { asleep = false; calm = 0; }
+    function kick(b, vx, vy) { b.px = b.x - vx; b.py = b.y - vy; }
+    function hop(list, power) { list.forEach(function (b) { if (b.held) return; kick(b, (Math.random() - .5) * 1.6, -(power + Math.random() * 2.5) * .8); }); wake(); }
     function exploreKeys() {
+      if (FEATURES.story) return '<span class="key"><i class="kd"></i><b>' + RN[ex] + '</b></span><span class="key"><i class="kl2"></i>Other adult males</span><span class="key"><i class="kw"></i>Your wolf</span>';
       return '<span class="key"><i class="kd"></i><span><b>' + RN[ex] + ':</b> about ' + cl[ex] + ' of 100 wolves' + (ex === rg ? ' &middot; your wolf is here' : '') + '</span></span>' +
         '<span class="key"><i class="kl2"></i>Other adult males</span><span class="key"><i class="kw"></i>Your wolf</span>';
     }
@@ -1405,38 +1657,89 @@ void main(){
     }
     function poke(b) {
       hop([b], 13); SND.note(b.g, true);
-      var t = el('text', { x: b.x, y: b.y - b.r - 10, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#612826', stroke: '#FFF6DC', 'stroke-width': 4, 'paint-order': 'stroke', 'font-family': FONT });
-      t.textContent = '\u2248 ' + Math.round(b.v) + ' mm'; t.style.transition = 'opacity .6s ease 1s, transform 1.6s ease-out'; t.style.pointerEvents = 'none';
+      var t = el('text', { x: b.x, y: b.y - b.r - 10, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: C.hi, stroke: C.halo, 'stroke-width': 4, 'paint-order': 'stroke', 'font-family': FONT });
+      t.textContent = '≈ ' + (b.v / 10).toFixed(1) + ' cm'; t.style.transition = 'opacity .6s ease 1s, transform 1.6s ease-out'; t.style.pointerEvents = 'none';
       requestAnimationFrame(function () { t.style.opacity = 0; t.style.transform = 'translateY(-14px)'; }); setTimeout(function () { t.remove(); }, 1800);
     }
-    svg.addEventListener('click', function (e) { if (!finished) return; var c = e.target; for (var k = 0; k < bodies.length; k++) if (bodies[k].el === c && !bodies[k].wolf) { poke(bodies[k]); return; } });
-    function run(rec) { still = false; quiet = 0; ticks = 0; for (var n = 0; n < 700 && !still; n++) { tick(); if (rec) rec.push([wolfB.x, wolfB.y]); } still = true; hits = 0; }
-    function morph() {
-      var from = bodies.map(function (b) { return [b.x, b.y]; });
-      bodies.forEach(function (b) { b.vx = b.vy = 0; b.fixed = false; });
-      run();
-      var to = bodies.map(function (b) { return [b.x, b.y]; });
-      if (reduce) return;
-      bodies.forEach(function (b, i) { b.x = from[i][0]; b.y = from[i][1]; });
-      bodies.forEach(function (b) { b._landed = false; }); SND.whoosh();
-      anim = { t0: performance.now(), from: from, to: to, bodies: bodies.slice() };
+    // a dot leaves the cluster: it arcs up to the top of its own range (never over the heading), then falls straight down into it
+    function launch(b) {
+      var lo = X(BL[b.g]) + b.r + 2, hi = X(BR[b.g]) - b.r - 2, tx = Math.max(lo, Math.min(hi, X(b.v) + (rnd() - .5) * 10));
+      var ta = Math.min(17 + rnd() * 5, Math.sqrt(2 * Math.max(10, b.y - 30) / G)); b.wait = false; b.fly = T + Math.round(ta); kick(b, (tx - b.x) / ta, -G * ta);
     }
+    function inRange(b) { return b.x > X(BL[b.g]) + b.r * .5 && b.x < X(BR[b.g]) - b.r * .5; }
+    function walls(b) {
+      if (b.sorted && !b.held) { var lo = X(BL[b.g]) + b.r + .8, hi = X(BR[b.g]) - b.r - .8; if (b.x < lo) { b.x = lo; b.px = b.x + (b.x - b.px) * .25; } else if (b.x > hi) { b.x = hi; b.px = b.x + (b.x - b.px) * .25; } }
+      else { if (b.x < b.r + 4) b.x = b.r + 4; if (b.x > 756 - b.r) b.x = 756 - b.r; }
+      // a ceiling at the top of the chart: a hard throw bounces off it instead of flying over the heading
+      if (phase > 0 && !b.held && b.y < b.r - 2) { var up = b.y - b.py; b.y = b.r - 2; if (up < 0) b.py = b.y + up * .4; }
+    }
+    function solid(b) { return !b.fly && !b.home; }
+    function tick() {
+      T++; var n = bodies.length, i, j, b, o, mv = 0;
+      while (queue.length && queue[0].at <= T) launch(queue.shift().b);
+      for (i = 0; i < n; i++) {
+        b = bodies[i]; b.floor = false; if (b.held) continue;
+        var vx = b.x - b.px, vy = b.y - b.py;
+        if (phase === 0 || b.wait) { vx = vx * .8 + (380 - b.x) * .012; vy = vy * .8 + (CY - b.y) * .014; }
+        else {
+          vx *= .995; vy = vy * .995 + G;
+          if (b.home) vx += ((X(BL[b.g]) + X(BR[b.g])) / 2 - b.x) * .004;
+          if (b.wolf) vx += (X(mid) - b.x) * .0012;
+          else if (b.sorted) vx += (X(b.v) - b.x) * .003; // a light pull to its own width keeps the bell shape inside each range
+        }
+        var sp = Math.hypot(vx, vy); if (sp > MAXV) { vx *= MAXV / sp; vy *= MAXV / sp; }
+        b.px = b.x; b.py = b.y; b.x += vx; b.y += vy; b.vin = vy;
+        if (b.fly && T >= b.fly) { b.fly = 0; b.sorted = true; b.px = b.x - (b.x - b.px) * .25; }
+        if (b.home && inRange(b)) { b.home = false; b.sorted = true; }
+      }
+      var floorOn = phase > 0;
+      for (var it = 0; it < 4; it++) {
+        for (i = 0; i < n; i++) { b = bodies[i]; if (!solid(b)) continue;
+          for (j = i + 1; j < n; j++) { o = bodies[j]; if (!solid(o)) continue;
+            var dx = o.x - b.x, dy = o.y - b.y, min = b.r + o.r + 1.2, d2 = dx * dx + dy * dy;
+            if (d2 >= min * min || d2 < 1e-6) continue;
+            var d = Math.sqrt(d2);
+            if (it === 0 && phase > 0) { var ap = -(((o.x - o.px) - (b.x - b.px)) * dx + ((o.y - o.py) - (b.y - b.py)) * dy) / d; if (ap > 2.4) { hits++; if (o.wolf || b.wolf) wolfHit(); } }
+            var p = (min - d) / d, wb = b.held ? 0 : o.held ? 1 : o.m / (b.m + o.m), wo = o.held ? 0 : 1 - wb;
+            b.x -= dx * p * wb; b.y -= dy * p * wb; o.x += dx * p * wo; o.y += dy * p * wo;
+          }
+        }
+        for (i = 0; i < n; i++) { b = bodies[i]; if (b.held || b.wait) continue;
+          if (floorOn && b.y > FLOOR - b.r) { b.y = FLOOR - b.r; b.floor = true; }
+          walls(b);
+        }
+      }
+      for (i = 0; i < n; i++) {
+        b = bodies[i]; if (b.held) continue;
+        if (b.floor) {
+          if (b.vin > 1.6) { b.py = b.y + b.vin * (b.wolf ? WBOUNCE : BOUNCE); if (b.vin > 2.6) hits++; if (b.wolf) wolfHit(); }
+          else b.py = b.y;
+          b.px = b.x - (b.x - b.px) * FRICT;
+        }
+        if (b.wolf) { b.a = (b.a || 0) + (b.x - b.px) / b.r; if (wolfLanded && Math.abs(b.x - b.px) < .3) { var up = Math.round(b.a / 6.2832) * 6.2832; b.a += (up - b.a) * .08; } } // rolls as it moves, then settles face up
+        mv = Math.max(mv, Math.abs(b.x - b.px), Math.abs(b.y - b.py));
+      }
+      // the sequence: cluster settles, dots pour out, the band lights up, the wolf drops, the callout appears once it rests
+      if (autoMode && phase === 0 && (calm > 10 || T - phaseT > 150)) setPhase(1);
+      if (autoMode && phase === 1 && !queue.length && T >= lastRel + 55) setPhase(2);
+      if (pending && phase === 2 && T >= spawnAt) spawnWolf();
+      if (wolfB && !callout) { var ws = Math.hypot(wolfB.x - wolfB.px, wolfB.y - wolfB.py); wolfCalm = wolfLanded && ws < .15 ? wolfCalm + 1 : 0; if (wolfCalm > 20 || T - wolfT > 240) showCallout(); }
+      calm = mv < (phase === 0 ? .25 : .06) && T - phaseT > 30 ? calm + 1 : 0;
+      if (calm > 45 && phase === 2 && callout && !held) asleep = true;
+    }
+    function wolfHit() { if (wolfLanded) return; wolfLanded = true; SND.land(); }
     function spawnWolf() {
       pending = false; if (wolfB) return;
-      var saved = null; if (anim) { saved = bodies.map(function (b) { return [b.x, b.y]; }); anim.bodies.forEach(function (b, i) { b.x = anim.to[i][0]; b.y = anim.to[i][1]; }); }
-      bodies.forEach(function (b) { b.fixed = true; b.vx = b.vy = 0; });
-      var wg = el('g', {}); el('circle', { r: 20, fill: '#E8A94A', stroke: '#2B2A27', 'stroke-width': 3 }, wg);
+      var wg = el('g', {}); el('circle', { r: 20, fill: '#E8A94A', stroke: C.wolfRim, 'stroke-width': 3 }, wg);
       var wi2 = el('svg', { x: -14, y: -14, width: 28, height: 28, viewBox: '0 0 100 100' }, wg); wi2.innerHTML = wolf(100).replace(/^<svg[^>]*>/, '').replace('</svg>', '');
-      wolfB = { x: X(mid) + (rnd() - .5) * 6, y: -52, vx: 0, vy: 2, r: 20, m: 20 * 20 * 9, g: rg, el: wg, wolf: true };
-      bodies.push(wolfB);
-      var rec = []; run(rec);
-      if (saved) bodies.forEach(function (b, i) { if (saved[i]) { b.x = saved[i][0]; b.y = saved[i][1]; } });
-      if (reduce) { wolfB.x = rec[rec.length - 1][0]; wolfB.y = rec[rec.length - 1][1]; draw(); showCallout(); return; }
-      wolfB.x = rec[0][0]; wolfB.y = rec[0][1]; wfr = rec; wi = 0; wacc = 0;
-      wg.style.opacity = 0; wg.style.transition = 'opacity .35s ease'; requestAnimationFrame(function () { wg.style.opacity = 1; });
+      wolfB = { x: X(mid) + (rnd() - .5) * 30, y: -10, r: 20, m: 20 * 20 * .5, g: rg, el: wg, wolf: true, sorted: true, a: 0 };
+      wolfB.px = wolfB.x - (rnd() - .5) * 2; wolfB.py = wolfB.y - 3;
+      bodies.push(wolfB); wolfLanded = false; wolfCalm = 0; wolfT = T; wake();
+      if (!reduce) { wg.style.opacity = 0; wg.style.transition = 'opacity .35s ease'; requestAnimationFrame(function () { wg.style.opacity = 1; }); }
     }
+    function dropWolf() { if (!wolfB) return; var ow = wolfB.el; ow.style.transition = 'opacity .4s ease'; ow.style.opacity = 0; setTimeout(function () { ow.remove(); }, 450); bodies.splice(bodies.indexOf(wolfB), 1); wolfB = null; }
     function setPhase(p) {
-      p = Math.max(0, Math.min(2, p)); if (p === phase) return; var prev = phase; phase = p; pending = false; if (!(prev === 1 && p === 2)) anim = null; wfr = null;
+      p = Math.max(0, Math.min(2, p)); if (p === phase) return; var prev = phase; phase = p; pending = false; phaseT = T; wake();
       timers.forEach(clearTimeout); timers = [];
       fact.innerHTML = captions[p]; fact.classList.toggle('keys', p === 2);
       lab0.style.opacity = p === 0 ? 1 : 0; labs.style.opacity = p >= 1 ? 1 : 0;
@@ -1444,74 +1747,75 @@ void main(){
       if (p !== 2) {
         bandR.style.opacity = 0;
         if (callout) { var oc = callout; oc.style.opacity = 0; setTimeout(function () { oc.remove(); }, 500); callout = null; }
-        if (wolfB) { var ow = wolfB.el; ow.style.transition = 'opacity .4s ease'; ow.style.opacity = 0; setTimeout(function () { ow.remove(); }, 450); bodies.splice(bodies.indexOf(wolfB), 1); wolfB = null; }
-        bodies.forEach(function (b) { b.dim = false; b.fixed = false; });
+        dropWolf(); bodies.forEach(function (b) { b.dim = false; });
       }
-      if (p === 0) { still = false; quiet = 0; ticks = 0; }
-      else if (p === 1) { if (prev !== 2) morph(); else still = true; }
-      else { bodies.forEach(function (b) { b.dim = b.g !== rg; }); bandR.style.opacity = .4; pending = true; if (reduce) spawnWolf(); }
+      if (p === 0) { queue = []; bodies.forEach(function (b) { b.wait = b.fly = b.home = b.sorted = false; }); }
+      else if (p === 1 && prev !== 2) {
+        // pour out in a shuffled order, a dot about every 20 ms
+        var order = bodies.slice().sort(function () { return rnd() - .5; });
+        queue = order.map(function (b, k) { b.wait = true; b.sorted = false; return { b: b, at: T + 4 + Math.round(k * 1.2) }; });
+        lastRel = queue[queue.length - 1].at + 30; if (!reduce) SND.whoosh();
+      }
+      else if (p === 2) { bodies.forEach(function (b) { b.dim = b.g !== rg; }); bandR.style.opacity = C.bandOp; pending = true; spawnAt = T + 12; }
     }
     function showCallout() {
       if (!wolfB || callout) return;
-      var bw = 470, bx = 380 - bw / 2, by = FLOOR + 62;
+      var bw = 500, bx = 380 - bw / 2, by = FLOOR + 62;
       callout = el('g', {}); callout.style.opacity = 0; callout.style.transition = 'opacity .7s ease';
-      el('rect', { x: bx, y: by, width: bw, height: 42, rx: 8, fill: '#F5EBC8', stroke: '#612826', 'stroke-width': 2 }, callout);
-      var tx = el('text', { x: bx + bw / 2, y: by + 29, 'text-anchor': 'middle', 'font-size': 24, fill: '#2B2A27', 'font-family': 'Caveat, cursive', 'font-weight': 500, textLength: bw - 36, lengthAdjust: 'spacingAndGlyphs' }, callout); tx.textContent = 'Your wolf lies here, ' + where;
+      if (FEATURES.story) { unlock(); return; } // the story heading already says where the wolf lies
+      el('rect', { x: bx, y: by, width: bw, height: 42, rx: 21, fill: C.callFill, stroke: C.callRim, 'stroke-width': 2 }, callout);
+      var tx = el('text', { x: bx + bw / 2, y: by + 29, 'text-anchor': 'middle', 'font-size': 18, fill: C.callInk, 'font-family': FONT, 'font-weight': 600 }, callout); tx.textContent = 'Your wolf lies here, ' + where;
       requestAnimationFrame(function () { if (callout) callout.style.opacity = 1; });
       unlock();
     }
-    // once sorted, a circle never leaves its own range, so the colour always matches the band it sits in
-    function keepIn(b) { if (phase < 1) return; var lo = X(BL[b.g]) + b.r + .8, hi = X(BR[b.g]) - b.r - .8; if (b.x < lo) { b.x = lo; b.vx = 0; } else if (b.x > hi) { b.x = hi; b.vx = 0; } }
-    function tick() {
-      var n = bodies.length, i, j, b, o; mv = 0; ticks++;
-      for (i = 0; i < n; i++) {
-        b = bodies[i]; if (b.fixed) continue; b._x = b.x; b._y = b.y;
-        if (b.wolf) { b.vx += (X(mid) - b.x) * .025; b.vy += .5; }
-        else if (phase === 0) { b.vx += (380 - b.x) * .012; b.vy += (CY - b.y) * .014; }
-        else { b.vx += (X(b.v) - b.x) * .012; b.vy += .55; }
-        var dmp = (phase === 0 || ticks < 100) ? .8 : Math.max(.3, .8 - (ticks - 100) * .004); b.vx *= dmp; b.vy *= dmp; b.x += b.vx; b.y += b.vy;
-        if (phase > 0 && b.y > FLOOR - b.r) { if (b.vy > 2) hits++; b.y = FLOOR - b.r; b.vy = 0; b.vx *= .6; }
-      }
-      for (var it = 0; it < 3; it++) for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
-        b = bodies[i]; o = bodies[j]; var dx = o.x - b.x, dy = o.y - b.y, min = b.r + o.r + 1.4, d2 = dx * dx + dy * dy;
-        if (d2 < min * min && d2 > 1e-6) { var d = Math.sqrt(d2); if (it === 0 && -((o.vx - b.vx) * dx + (o.vy - b.vy) * dy) / d > 1.3) hits++; var p = (min - d) / d, wi = b.fixed ? 0 : o.fixed ? 1 : o.m / (b.m + o.m), wj = 1 - wi; b.x -= dx * p * wi; b.y -= dy * p * wi; o.x += dx * p * wj; o.y += dy * p * wj; }
-      }
-      for (i = 0; i < n; i++) { b = bodies[i]; if (b.fixed) continue; keepIn(b); if (phase > 0 && b.y > FLOOR - b.r) b.y = FLOOR - b.r; mv = Math.max(mv, Math.abs(b.x - b._x), Math.abs(b.y - b._y)); }
-      quiet = (mv < (phase === 0 ? .25 : .12) && ticks > 30 && (!wolfB || wolfB.y > 0 || phase < 2)) ? quiet + 1 : 0;
-      if (quiet > 10 || ticks > (phase === 0 ? 150 : 450)) still = true;
-    }
     function draw() {
       bodies.forEach(function (b) {
-        if (b.wolf) { b.el.setAttribute('transform', 'translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ')'); return; }
+        if (b.wolf) { b.el.setAttribute('transform', 'translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ') rotate(' + (b.a * 57.3).toFixed(1) + ')'); return; }
         b.el.setAttribute('cx', b.x.toFixed(1)); b.el.setAttribute('cy', b.y.toFixed(1));
-        b.el.style.opacity = b.y < -50 ? 0 : (b.dim ? .28 : 1);
+        b.el.style.opacity = phase === 0 && b.y < -50 ? 0 : (b.dim && !b.held ? C.dim : 1);
       });
     }
+    // pointer play, once the chart has finished: grab and throw a dot, push dots by moving past them, tap empty space to bounce them
+    function svgPt(e) { var m = svg.getScreenCTM(); if (!m) return null; var q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; q = q.matrixTransform(m.inverse()); return { x: q.x, y: q.y, t: performance.now() }; }
+    function bodyAt(q) { for (var k = bodies.length - 1; k >= 0; k--) { var b = bodies[k]; if (Math.hypot(b.x - q.x, b.y - q.y) < b.r + 4) return b; } return null; }
+    svg.style.touchAction = 'none';
+    svg.addEventListener('pointerdown', function (e) {
+      if (!finished) return; var q = svgPt(e); if (!q) return; downAt = q; moved = 0; ptr = q;
+      var b = bodyAt(q); if (b) { held = b; b.held = true; b.ox = b.x - q.x; b.oy = b.y - q.y; b.hv = [0, 0]; try { svg.setPointerCapture(e.pointerId); } catch (x) {} wake(); }
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!finished) return; var q = svgPt(e); if (!q) return;
+      if (ptr) moved += Math.hypot(q.x - ptr.x, q.y - ptr.y);
+      if (held) { var nx = q.x + held.ox, ny = Math.min(FLOOR - held.r, q.y + held.oy); held.hv = [nx - held.x, ny - held.y]; held.px = held.x; held.py = held.y; held.x = nx; held.y = ny; wake(); }
+      else if (ptr) {
+        var sx = q.x - ptr.x, sy = q.y - ptr.y, s = Math.min(14, Math.hypot(sx, sy));
+        if (s > .5) bodies.forEach(function (b) { var dx = b.x - q.x, dy = b.y - q.y, d = Math.hypot(dx, dy), R = 34 + b.r; if (d < R && d > .01) { var f = (1 - d / R) * s * .35; b.px -= dx / d * f; b.py -= dy / d * f + f * .4; wake(); } });
+      }
+      ptr = q;
+    });
+    function release(e) {
+      if (!finished) { held = null; return; } var q = svgPt(e) || ptr;
+      if (held) {
+        var b = held; b.held = false; held = null;
+        if (moved < 5) poke(b);
+        else { var vx = Math.max(-18, Math.min(18, b.hv[0] * 1.2)), vy = Math.max(-18, Math.min(18, b.hv[1] * 1.2)); kick(b, vx, vy); if (!inRange(b)) { b.sorted = false; b.home = true; } }
+      } else if (downAt && moved < 5 && q) {
+        // tap on empty space: everything near the tap jumps, more the closer it is
+        bodies.forEach(function (b) { var d = Math.abs(b.x - q.x), k = Math.max(0, 1 - d / 260); if (k > 0) kick(b, (b.x - q.x) / 60 * k, -(2 + 7 * k + Math.random() * 2)); }); SND.tap(.6);
+      }
+      downAt = null; wake();
+    }
+    svg.addEventListener('pointerup', release); svg.addEventListener('pointercancel', release);
+    svg.addEventListener('pointerleave', function () { if (!held) ptr = null; });
     function frame(t) {
       if (!alive) return; raf = requestAnimationFrame(frame);
-      var dt = Math.min(64, t - last || 16); last = t; var now = performance.now();
-      if (phase === 0 && !still) { acc += dt; var guard = 0; while (acc >= 16.7 && guard++ < 4) { tick(); acc -= 16.7; if (still) break; } }
-      var wasHop = hopping;
-      if (hopping && !anim && !wfr) { acc += dt; var g2 = 0; while (acc >= 16.7 && g2++ < 4) { tick(); acc -= 16.7; if (still) break; } if (still) { hopping = false; bodies.forEach(function (b) { b.fixed = true; }); } }
-      if (hits) { if (!wasHop) SND.tap(hits / 6); hits = 0; }
-      if (autoMode && phase === 0 && still) setPhase(1);
-      if (autoMode && phase === 1 && anim && (now - anim.t0) / 1800 > .5) setPhase(2);
-      if (pending && phase === 2 && anim && (now - anim.t0) / 1800 > .68) spawnWolf();
-      if (anim) {
-        var el2 = now - anim.t0, done = true;
-        var lands = 0;
-        anim.bodies.forEach(function (b, i) { var pr = Math.max(0, Math.min(1, (el2 - (anim.to[i][0] / 760) * 300) / 1500)); if (pr < 1) done = false; else if (!b._landed) { b._landed = true; lands++; } var e = pr < .5 ? 4 * pr * pr * pr : 1 - Math.pow(-2 * pr + 2, 3) / 2; b.x = anim.from[i][0] + (anim.to[i][0] - anim.from[i][0]) * e; b.y = anim.from[i][1] + (anim.to[i][1] - anim.from[i][1]) * e; });
-        if (lands) SND.tap(0.3 + lands * 0.15);
-        if (done) anim = null;
-      } else if (pending && phase === 2) spawnWolf();
-      if (wfr) {
-        wacc += dt; while (wacc >= 16.7 && wi < wfr.length - 1) { wi++; wacc -= 16.7; }
-        wolfB.x = wfr[wi][0]; wolfB.y = wfr[wi][1];
-        if (wi >= wfr.length - 1) { wfr = null; SND.land(); showCallout(); }
-      }
+      var dt = Math.min(64, t - last || 16); last = t;
+      if (asleep) { acc = 0; return; }
+      acc += dt; var guard = 0; while (acc >= 16.7 && guard++ < 4) { tick(); acc -= 16.7; }
+      var now = performance.now(); if (hits && now - lastHit > 60) { SND.tap(Math.min(1, .2 + hits / 8)); hits = 0; lastHit = now; } else if (now - lastHit > 200) hits = 0;
       draw();
     }
-    var autoMode = false, lastNudge = 0, finished = false, goBtn = stage.querySelector('[data-act="next"]');
+    var autoMode = false, finished = false, goBtn = stage.querySelector('[data-act="next"]');
     function lock() { finished = false; if (goBtn) { goBtn.classList.add('wait'); goBtn.setAttribute('aria-disabled', 'true'); } }
     function unlock() { finished = true; if (goBtn) { goBtn.classList.remove('wait'); goBtn.removeAttribute('aria-disabled'); } var ph = $('#pilehint'); if (ph) ph.hidden = false; bodies.forEach(function (b) { if (!b.wolf) b.el.classList.add('poke'); }); }
     function schedule() {
@@ -1528,8 +1832,8 @@ void main(){
     function autoOff() { auto.forEach(clearTimeout); auto = []; }
     var auto = [];
     setPhase(0);
-    // reduced motion: settle the cluster first, as the animated version does, so the circles start from the screen and land on the floor
-    if (reduce) { run(); setPhase(1); setPhase(2); draw(); unlock(); return; }
+    // reduced motion: run the whole sequence at once and show the settled pile
+    if (reduce) { autoMode = true; for (var s = 0; s < 3000 && !callout; s++) tick(); hits = 0; draw(); unlock(); return; }
     schedule();
     raf = requestAnimationFrame(frame);
   }
@@ -1578,6 +1882,14 @@ void main(){
       tap: function (v) { var now = performance.now(); if (now - lastTap < 75) return; lastTap = now; v = Math.max(0.15, Math.min(1, v || 0.5)); var f = 260 + Math.random() * 160; tone(f, 0, 0.07, 'sine', 0.015 + v * 0.03, f * 0.8, 0.004); },
       whoosh: function () { noise(0, 0.8, 0.035, 220, 0.7, 900); },
       land: function () { tone(140, 0, 0.35, 'sine', 0.22, 70); noise(0, 0.1, 0.05, 300, 1); },
+      // story sounds
+      click: function () { noise(0, 0.03, 0.12, 2200, 2); tone(1800, 0, 0.03, 'sine', 0.03); tone(140, 0.01, 0.12, 'sine', 0.05, 90); },
+      step: function (soft) { var v = soft ? 0.05 : 0.08; noise(0, 0.07, v, 260 + Math.random() * 80, 1.2); tone(85 + Math.random() * 15, 0, 0.12, 'sine', v * 1.4, 55); },
+      creak: function () { var f = 140 + Math.random() * 60; tone(f, 0, 0.35, 'sawtooth', 0.012, f * 1.35, 0.06); tone(f * 1.5, 0.05, 0.3, 'triangle', 0.01, f * 1.1, 0.06); noise(0, 0.3, 0.02, 700, 6, 1100); },
+      alarm: function () { tone(880, 0, 0.22, 'square', 0.025, 0, 0.01); tone(660, 0.3, 0.22, 'square', 0.025, 0, 0.01); },
+      crackle: function () { for (var i = 0; i < 4; i++) noise(i * 0.06 + Math.random() * 0.05, 0.03, 0.03 + Math.random() * 0.03, 1800 + Math.random() * 1500, 4); noise(0, 0.5, 0.025, 300, 0.7); },
+      thud: function () { tone(70, 0, 0.7, 'sine', 0.32, 40, 0.01); noise(0, 0.5, 0.06, 180, 0.8, 90); noise(0.15, 1.4, 0.03, 400, 0.6, 250); },
+      lid: function () { noise(0, 0.25, 0.04, 900, 2, 500); tone(300, 0.2, 0.08, 'sine', 0.04, 240); },
       // fitting timer: a soft wooden tick-tock every second, a touch louder in the last ten
       clock: function (tock, last) { var f = tock ? 520 : 640; tone(f, 0, 0.05, 'sine', last ? 0.07 : 0.035, f * 0.85, 0.003); noise(0, 0.025, last ? 0.04 : 0.02, 1200, 3); },
       // exploring the chart: one soft, round note per range, a little higher for each wider range
@@ -1592,9 +1904,14 @@ void main(){
   // ---------- flow control
   function go(n) { cur = (n + titles.length) % titles.length; if (cur === 0) { boxState = null; crank = 0; $('#crank').value = 0; } render(); }
   function press() {
-    if (intro) { SND.select(); leaveIntro(); return; }
+    if (film) { film.press(); return; }
+    if (intro) { if (FEATURES.story) { SND.click(); dropIntro(); playPrologue(); } else { SND.select(); leaveIntro(); } return; }
+    if (typer) { typer.finish(); return; }
     if (lbOpen) { SND.select(); closeLb(); return; }
     if (cur === 8 && pileCtl && !pileCtl.done()) return;
+    if (FEATURES.story && cur === 1 && opts[sel] && opts[sel].dataset.act === 'next') { SND.select(); playDoors(); return; }
+    if (FEATURES.story && cur === 2 && opts[sel] && opts[sel].dataset.act === 'next') { SND.select(); playShelfLive(); return; }
+    if (FEATURES.story && cur === 8 && opts[sel] && opts[sel].dataset.act === 'next') { SND.select(); playPublish(); return; }
     var o = opts[sel]; if (!o || !o.offsetParent) return;
     var bad = (o.dataset.box !== undefined && +o.dataset.box !== 1) || (o.dataset.confirm === 'yes' && range !== TRUE_RANGE);
     if (bad) SND.wrong(); else SND.select();
@@ -1604,6 +1921,8 @@ void main(){
     else if (o.dataset.act === 'put') putAway();
     else if (o.dataset.act === 'reveal') openLb();
     else if (o.dataset.act === 'bonus') enterBonus();
+    else if (o.dataset.act === 'fire') playFire();
+    else if (o.dataset.act === 'fitok') { clearInterval(m3Clock); SND.done(); var tcw = $('#tcue'); if (tcw) tcw.remove(); wolfReveal(); }
     else if (o.dataset.box !== undefined) pickBox(+o.dataset.box, o);
     else if (o.dataset.range !== undefined) { range = +o.dataset.range; askConfirm(); }
     else if (o.dataset.confirm === 'yes') { if (range === TRUE_RANGE) go(8); else { undoConfirm(); var q = $('#wsq'); if (q) q.innerHTML = '<b>Not quite.</b> Check that you measured between the two green points, then look at your sticky note again.'; } }
@@ -1614,7 +1933,7 @@ void main(){
   function putAway() {
     var it = $('#items'), pb = $('#pbox'), btn = $('#putbtn'), m = $('#cmsg'); if (!it || !pb || !btn) return;
     var f1 = $('#fp1'), f2 = $('#fp2'), f3 = $('#fp3');
-    if (putStep === 0) { SND.pack(); if (f1) { f1.classList.remove('now'); f1.classList.add('done'); } if (f2) f2.classList.add('now'); it.classList.add('packed'); pb.classList.add('full'); btn.querySelector('.kl').textContent = 'Shelve the box'; putStep = 1; }
+    if (putStep === 0) { SND.pack(); if (f1) { f1.classList.remove('now'); f1.classList.add('done'); } if (f2) f2.classList.add('now'); it.classList.add('packed'); pb.classList.add('full'); btn.querySelector('.kl').textContent = 'Shelve the box'; putStep = 1; var tc = $('#tcue'); if (tc) tc.remove(); }
     else if (putStep === 1) { SND.slide(); if (f2) { f2.classList.remove('now'); f2.classList.add('done'); } if (f3) f3.classList.add('now'); pb.classList.add('gone'); $('#slot').classList.add('in'); btn.parentNode.hidden = true; $('#phint').innerHTML = CRANKHINT + '<small class="phcap">Turn the knob</small>'; putStep = 2; collect(); }
   }
   // Pressing a range does not lock it in. The visitor answers yes or no first, and the default is No.
@@ -1646,6 +1965,7 @@ void main(){
   }
   function shake(el) { var s = spring(24, 0, 'wobbly', function (p) { el.style.transform = 'translateX(' + p + 'px)'; }); }
   function turn(d) {
+    if (film) { film.turn(d); return; }
     if (intro || lbOpen) return;
     // crank screens: turning left past the start position highlights Back, turning right again goes back to cranking
     if (cur === 3 || (cur === 9 && putStep >= 2)) {
@@ -1678,6 +1998,7 @@ void main(){
   function wheelTurn(px) { wheelStep += px; if (Math.abs(wheelStep) >= 60) { turn(wheelStep > 0 ? 1 : -1); wheelStep = 0; } }
   stage.addEventListener('wheel', function (e) {
     var px = wheelPx(e); e.preventDefault();
+    if (film) { film.wheel(px); return; }
     if (intro) return;
     if (cur === 3 || (cur === 9 && putStep >= 2)) {
       var b = backIndex(), atStart = cur === 3 ? crank <= 0 : crank >= 100;
@@ -1688,7 +2009,9 @@ void main(){
     else wheelTurn(px);
   }, { passive: false });
   stage.addEventListener('click', function (e) {
-    if (intro) { leaveIntro(); return; }
+    if (film) { film.press(); return; }
+    if (intro) { if (FEATURES.story) { SND.click(); dropIntro(); playPrologue(); } else leaveIntro(); return; }
+    if (typer) { typer.finish(); return; }
     if (lbOpen) { SND.select(); closeLb(); return; }
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
     if (b.dataset.act === 'back') { SND.select(); goBack(); return; }
@@ -1731,8 +2054,404 @@ void main(){
     d.innerHTML = '<div class="iveil"></div><p class="ieyebrow">A museum research desk</p>' +
       '<h1 class="ititle" aria-label="Osteologia">' + 'OSTEOLOGIA'.split('').map(function (c, i) { return '<span style="--i:' + i + '" aria-hidden="true">' + c + '</span>'; }).join('') + '</h1>' +
       '<div class="irule"></div><p class="isub">Measure a wolf\u2019s pelvis, like a real osteologist.</p>' +
-      '<p class="istart"><span class="kp"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="15" r="6" fill="currentColor"/></svg></span>Press the knob to start</p>';
+      '<p class="istart"><span class="kp"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="15" cy="15" r="6" fill="currentColor"/></svg></span>' + (FEATURES.story ? 'Press to enter' : 'Press the knob to start') + '</p>';
     stage.appendChild(d);
+  }
+  // ---------- story films: Blender renders played over the booth, with captions timed to them (and narration/music if the files exist)
+  // A cue is [from s, to s, caption] or [from, to, caption, 'title'] for the big handwritten line.
+  // story mode: the email text types itself at a reading pace; the button appears when it is done
+  var typer = null;
+  function typeEmail() {
+    var card = $('#card'), p = card && card.querySelector('p'), foot = card && card.querySelector('.foot'); if (!p || !foot) return;
+    var nodes = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) nodes.push({ n: w.currentNode, t: w.currentNode.nodeValue });
+    nodes.forEach(function (x) { x.n.nodeValue = ''; var m = x.n.parentNode; if (m !== p) m.classList.add('tpend'); });
+    var caret = document.createElement('span'); caret.className = 'tcaret'; p.appendChild(caret);
+    p.classList.add('typing'); foot.classList.add('waiting'); var hold = opts; opts = [];
+    var i = 0, k = 0, timer = 0, tok = bookToken;
+    var keys = null;
+    function done() {
+      if (keys) { keys.pause(); keys = null; }
+      clearTimeout(timer); nodes.forEach(function (x) { x.n.nodeValue = x.t; }); p.querySelectorAll('.tpend').forEach(function (m) { m.classList.remove('tpend'); }); caret.remove(); p.classList.remove('typing');
+      typer = null; foot.classList.remove('waiting'); opts = hold; sel = 0; markSel();
+    }
+    function step() {
+      if (tok !== bookToken) { typer = null; if (keys) { keys.pause(); keys = null; } return; }
+      if (i >= nodes.length) { done(); return; }
+      var x = nodes[i]; k++; x.n.nodeValue = x.t.slice(0, k); if (x.n.parentNode !== p) x.n.parentNode.classList.remove('tpend');
+      (x.n.parentNode === p ? x.n : x.n.parentNode).after(caret);
+      var ch = x.t.charAt(k - 1);
+      if (k >= x.t.length) { i++; k = 0; }
+      timer = setTimeout(step, /[.!?]/.test(ch) ? 260 : ch === ',' ? 120 : 34);
+    }
+    // start only once the email is actually visible: not under the title screen or a film
+    var wait = function () { if (tok !== bookToken) return; if (film || intro || $('#film')) { timer = setTimeout(wait, 150); return; } typer = { finish: done }; timer = setTimeout(function () { if (!/[?&]mute=1/.test(location.search)) { keys = new Audio('audio/typing.mp3'); keys.loop = true; keys.volume = 0.5; keys.play().catch(function () {}); } step(); }, 600); };
+    timer = setTimeout(wait, 60);
+  }
+  // recorded sound effects (audio/), preloaded; ?mute=1 silences them like the rest
+  var SFX = (function () {
+    var off = /[?&]mute=1/.test(location.search), lib = {};
+    ['museum-door', 'shelf-open', 'shelf-close', 'book-open', 'box-pull', 'whoosh', 'wolf-howl'].forEach(function (n) { if (off) return; var a = new Audio('audio/' + n + (/^shelf-/.test(n) ? '.m4a' : '.mp3')); a.preload = 'auto'; lib[n] = a; });
+    return function (n, vol) { var a = lib[n]; if (!a) return null; try { var c = a.cloneNode(); c.volume = vol == null ? 0.8 : vol; c.play().catch(function () {}); return c; } catch (e) { return null; } };
+  })();
+  // the whoosh for every camera move from one view to another
+  function camWhoosh() { SFX('whoosh', 0.225); }
+  var film = null, storyMusic = null, FILMCACHE = {};
+  function preloadFilm(src) {
+    src = src.split('#')[0]; if (FILMCACHE[src]) return;
+    var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = src; v.load(); FILMCACHE[src] = v;
+  }
+  // which film to fetch ahead on each screen (story mode)
+  var NEXT_FILM = { 0: 'video/doors.mp4', 1: 'video/doors.mp4', 6: 'video/fire.mp4', 9: 'video/fire.mp4', 7: 'video/ending.mp4', 8: 'video/ending.mp4' };
+  // story mode: screens where the real object is on the visitor's table get an arrow pointing down at it
+  var TABLE_CUE = { 10: 'Take your sticky note to the board', 2: 'Your notebook is on the table', 5: 'Box 2 is on your table', 6: 'Pelvis + caliper on your table', 9: 'Your box is on the table' };
+  function storyAudio(src, loop, vol) { var a = new Audio(src); a.loop = !!loop; a.volume = vol; a.preload = 'auto'; a.addEventListener('error', function () { a.dead = true; }); return a; }
+  // background music (audio/music.mp3, loops). MUSIC_LEVEL scales every music level below: lower it to make the music quieter
+  var MUSIC_LEVEL = 0.4, musicBase = 0, musicDuck = 1;
+  function applyMusic() { if (storyMusic) storyMusic.volume = Math.max(0, Math.min(1, musicBase * musicDuck)); }
+  function startMusic() {
+    if (storyMusic || /[?&]mute=1/.test(location.search)) return;
+    storyMusic = storyAudio('audio/music.mp3', true, 0); storyMusic.play().catch(function () {});
+    var t0 = performance.now(); (function up() { if (!storyMusic) return; var k = Math.min(1, (performance.now() - t0) / 2500); musicBase = .35 * MUSIC_LEVEL * k; applyMusic(); if (k < 1) requestAnimationFrame(up); })();
+  }
+  function musicTo(v, ms) { if (!storyMusic) return; v *= MUSIC_LEVEL; var a = musicBase, t0 = performance.now(); (function up() { if (!storyMusic) return; var k = Math.min(1, (performance.now() - t0) / ms); musicBase = a + (v - a) * k; applyMusic(); if (k < 1) requestAnimationFrame(up); })(); }
+  var duckRaf = 0;
+  function duckMusic(to, ms) { cancelAnimationFrame(duckRaf); var a = musicDuck, t0 = performance.now(); (function up() { var k = Math.min(1, (performance.now() - t0) / ms); musicDuck = a + (to - a) * k; applyMusic(); if (k < 1) duckRaf = requestAnimationFrame(up); })(); }
+  // ---------- recorded voice: one clip per subtitle line, made with tools/voice-recorder.html and kept in audio/voice/.
+  // A clip is named after its line's words, so a film caption, a 3D-shelf caption or a big "on the table" line finds its clip by its text.
+  // audio/voice/index.json lists the clips that exist ({ id: { f: file, d: seconds } }); a line without a clip simply stays silent.
+  var VOICE = (function () {
+    // played through Web Audio: unlocked once by the first press or key, so later lines may start on their own (an <audio> per line is blocked by some browsers)
+    var VOICE_VOL = 0.6; // loudness of the recorded voice (1 = as recorded)
+    var have = {}, bufs = {}, ctx = null, out = null, cur = null, queue = [], off = /[?&]mute=1/.test(location.search);
+    function ac() { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (C) { ctx = new C(); out = ctx.createGain(); out.gain.value = VOICE_VOL; out.connect(ctx.destination); } } return ctx; }
+    function unlock() { var c = ac(); if (c && c.state !== 'running') c.resume().catch(function () {}); }
+    if (!off) ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { window.addEventListener(ev, unlock, true); });
+    function id(html) { var d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<small[\s\S]*?<\/small>|<svg[\s\S]*?<\/svg>/g, ''); return d.textContent.toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64); }
+    if (!off && window.fetch) fetch('audio/voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { have = j || {}; }).catch(function () {});
+    function load(k) {
+      if (!bufs[k]) bufs[k] = fetch('audio/voice/' + have[k].f).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return new Promise(function (res, rej) { ac().decodeAudioData(b, res, rej); }); });
+      return bufs[k];
+    }
+    function next() {
+      cur = null;
+      if (!queue.length) { duckMusic(1, 700); return; }
+      var k = queue.shift(), me = { k: k }; cur = me; duckMusic(.4, 250);
+      load(k).then(function (buf) {
+        if (cur !== me) return; var c = ac(); unlock();
+        var s = c.createBufferSource(); s.buffer = buf; s.connect(out); s.onended = function () { if (cur === me) next(); };
+        me.s = s; s.start();
+      }).catch(function () { if (cur === me) next(); });
+    }
+    return {
+      // say a line: by default it cuts in (the visitor did something); queued: true waits for the line being spoken (films)
+      say: function (html, queued) {
+        if (off || !ac()) return; var k = id(html); if (!k || !have[k] || (cur && cur.k === k) || queue.indexOf(k) >= 0) return;
+        if (!queued) { queue = []; if (cur && cur.s) try { cur.s.stop(); } catch (e) {} cur = null; }
+        queue.push(k); if (!cur) next();
+      },
+      busy: function (html) { return !!cur && cur.k === id(html); },
+      active: function () { return !!cur || queue.length > 0; },
+      stop: function () { queue = []; if (cur && cur.s) try { cur.s.stop(); } catch (e) {} cur = null; duckMusic(1, 700); },
+      preload: function (list) { if (!ac()) return; list.forEach(function (h) { var k = id(h); if (have[k]) load(k).catch(function () {}); }); },
+      id: id
+    };
+  })();
+  // the films play a little slower than rendered, so the captions can be read in full; captions and sounds follow the film's own clock, so they stay in step
+  var FILM_RATE = 0.9;
+  function playFilm(o) {
+    // o: { src, cues, sign, gate: { at, to, hint }, done }; each caption speaks its recorded clip, if there is one (VOICE)
+    if (film) film.stop();
+    var el = document.createElement('div'); el.className = 'film'; el.id = 'film';
+    el.innerHTML = '<span class="fvid"></span>' + (o.sign ? '<p class="fsign">' + o.sign + '</p>' : '') + '<p class="ftitle" aria-hidden="true"></p><p class="fbig" aria-live="polite"></p><p class="fcap" aria-live="polite"></p><p class="fhint" hidden></p><p class="fskip">' + (o.gate ? '' : 'Press the knob to skip') + '</p>';
+    stage.appendChild(el);
+    if (o.instant) el.classList.add('in'); else requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
+    var big = el.querySelector('.fbig'), lastBig = '', holdT = 0;
+    var base = o.src.split('#')[0], v = FILMCACHE[base] || document.createElement('video'); delete FILMCACHE[base];
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; el.querySelector('.fvid').replaceWith(v);
+    var cap = el.querySelector('.fcap'), ttl = el.querySelector('.ftitle'), hint = el.querySelector('.fhint'), sign = el.querySelector('.fsign');
+    var boost = 0, lastF = 0, fastHint = false; // o.fast: { from, rate, hint }: from that moment the film runs faster, and turning the knob speeds it up more
+    var gated = !!o.gate, opened = !o.gate, ended = false, raf = 0, lastCap = '', lastTtl = '', lastT = 0, lastCreak = 0, target = 0;
+    // choosing: the film pauses and labels sit over the things on screen; the knob moves between them, a press picks
+    var ch = o.choose, choosing = false, chosen = !ch, csel = 0, cbox = null, cbtn = [], wacc = 0, lastStep = 0;
+    function showChoices() {
+      choosing = true; el.classList.add('choosing'); hint.innerHTML = TURNTIP + ch.hint; hint.hidden = false; cap.innerHTML = ch.ask; cap.classList.add('on'); lastCap = ch.ask; VOICE.say(ch.ask);
+      var wrap = document.createElement('div'); wrap.className = 'fchoose';
+      wrap.innerHTML = '<span class="fbox"></span>' + ch.items.map(function (it, n) { return '<button type="button" class="fpick" style="left:' + it.lx + '%;top:' + it.y + '%"><i>Box ' + (n + 1) + '</i>' + it.label + '</button>'; }).join('');
+      el.appendChild(wrap); cbox = wrap.querySelector('.fbox'); cbtn = [].slice.call(wrap.querySelectorAll('.fpick'));
+      cbtn.forEach(function (b, n) { b.addEventListener('click', function (e) { e.stopPropagation(); csel = n; mark(); pick(); }); });
+      csel = 0; mark();
+    }
+    function mark() { var it = ch.items[csel]; cbtn.forEach(function (b, n) { b.classList.toggle('sel', n === csel); }); cbox.style.left = it.x + '%'; cbox.style.top = it.y + '%'; cbox.style.width = it.w + '%'; cbox.style.height = it.h + '%'; }
+    function pick() {
+      var it = ch.items[csel];
+      if (!it.ok) { SND.wrong(); var b = cbtn[csel]; b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); cap.innerHTML = it.msg; cap.classList.add('on'); lastCap = it.msg; VOICE.say(it.msg); return; }
+      SND.select(); choosing = false; chosen = true; el.classList.remove('choosing'); hint.hidden = true; el.querySelector('.fchoose').classList.add('done'); v.play().catch(function () {});
+    }
+    var startAt = parseFloat((o.src.split('#t=')[1]) || 0); if (!v.src) v.src = base;
+    v.addEventListener('error', function () { setTimeout(function () { if (film && !ended) finish(); }, 600); });
+    function show(t) {
+      var c = '', tt = '', bg = '';
+      o.cues.forEach(function (q) { if (t >= q[0] && t < q[1]) { if (q[3] === 'title') tt = q[2]; else if (q[3] === 'big' || q[3] === 'side') { bg = q[2]; big.classList.toggle('side', q[3] === 'side'); } else c = q[2]; } });
+      if (!c && lastCap && VOICE.busy(lastCap)) c = lastCap; // a caption stays up until its line has been spoken
+      if (bg !== lastBig) { lastBig = bg; big.classList.remove('on'); el.classList.toggle('dim', !!bg); if (bg) { VOICE.say(bg, true); big.innerHTML = bg + '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2v22M4 17l8 9 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; void big.offsetWidth; big.classList.add('on'); } }
+      if (c !== lastCap) { lastCap = c; cap.classList.remove('on'); if (c) { void cap.offsetWidth; cap.innerHTML = c; cap.classList.add('on'); VOICE.say(c, true); } }
+      if (tt !== lastTtl) { lastTtl = tt; ttl.classList.remove('on'); if (tt) { VOICE.say(tt, true); ttl.innerHTML = tt.split('').map(function (ch, i) { return '<span style="--i:' + i + '">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>'; }).join(''); void ttl.offsetWidth; ttl.classList.add('on'); } }
+      if (sign) sign.classList.toggle('on', t < (o.signTill || 99));
+    }
+    function loop() {
+      if (choosing) { raf = requestAnimationFrame(loop); return; }
+      var t = v.currentTime; show(t);
+      if (o.fast && opened && !v.paused) {
+        var nowF = performance.now(), dtF = lastF ? Math.min(0.1, (nowF - lastF) / 1000) : 0; lastF = nowF;
+        boost *= Math.exp(-dtF / 0.7);
+        var want = (t >= o.fast.from ? o.fast.rate : (o.rate || FILM_RATE)) + boost, r = v.playbackRate + (want - v.playbackRate) * (1 - Math.exp(-dtF / 0.25));
+        if (Math.abs(want - v.playbackRate) > 0.004) v.playbackRate = Math.abs(want - r) < 0.01 ? want : r;
+        if (o.fast.hint) { var showH = t >= o.fast.from && t < v.duration - 2.5; if (showH !== fastHint) { fastHint = showH; if (showH) { hint.innerHTML = TURNTIP + o.fast.hint; hint.hidden = false; } else hint.hidden = true; } }
+      }
+      if (o.sfx && t > lastT) o.sfx.forEach(function (q) { if (q[0] > lastT && q[0] <= t) q[1](); }); lastT = t;
+      if (ch && !chosen && !choosing && !v.paused && t >= ch.at) { v.pause(); v.currentTime = ch.at; showChoices(); }
+      if (gated && !opened) {
+        if (target) { if (t >= target - 0.01) { if (target >= o.gate.to - 0.02) { opened = true; if (!o.gateSfx) (o.gateSound || SND.thud)(); } else if (!v.paused) v.pause(); } }
+        else if (!v.paused && t >= o.gate.at) { v.pause(); v.currentTime = o.gate.at; hint.innerHTML = TURNTIP + o.gate.hint; hint.hidden = false; }
+      }
+      if (!ended && (v.ended || t >= v.duration - 0.05) && VOICE.active()) { show(v.duration); }
+      else if (!ended && (v.ended || t >= v.duration - 0.05)) { if (!o.hold) finish(); else { if (!holdT) holdT = performance.now(); show(v.duration + (performance.now() - holdT) / 1000); if (performance.now() - holdT > o.hold * 1000) finish(); } }
+      raf = requestAnimationFrame(loop);
+    }
+    function finish() {
+      if (ended) return; ended = true; cancelAnimationFrame(raf);
+      if (o.handoff) { el.classList.add('closing'); film = null; if (o.handoff()) { stage.appendChild(el); setTimeout(function () { el.classList.add('out'); }, 60); setTimeout(function () { el.remove(); }, 1100); return; } }
+      el.classList.add('closing'); v.classList.remove('live');
+      var me = el, noop = function () {}; film = { press: noop, turn: noop, wheel: noop, stop: function () { me.remove(); film = null; } };
+      setTimeout(function () { v.pause(); film = null; if (o.done) o.done(); requestAnimationFrame(function () { me.classList.add('out'); }); setTimeout(function () { me.remove(); }, 1000); }, 800);
+    }
+    function scrub(dt) {
+      if (opened || v.currentTime < o.gate.at - 0.05) return;
+      hint.hidden = true;
+      target = Math.min(o.gate.to, Math.max(target, v.currentTime, o.gate.at) + dt);
+      if (v.paused) v.play().catch(function () {});
+      var now = performance.now(); if (o.gateSfx) { if (!lastCreak) { lastCreak = now; SFX(o.gateSfx); } } else if (now - lastCreak > 300) { lastCreak = now; SND.creak(); }
+    }
+    film = {
+      press: function () { if (choosing) { pick(); return; } if (ch && !chosen) { if (v.currentTime < ch.at - 0.05) v.currentTime = ch.at; return; } if (gated && !opened) { if (v.currentTime < o.gate.at - 0.05) v.currentTime = o.gate.at; else scrub(o.gate.to); return; } SND.select(); if (isFinite(v.duration)) v.currentTime = Math.max(v.currentTime, v.duration - 0.1); finish(); },
+      turn: function (d) { if (choosing) { csel = (csel + d + ch.items.length) % ch.items.length; mark(); SND.tick(); return; } if (gated && !opened && d > 0) scrub(0.42); else if (o.fast && opened && d > 0 && v.currentTime >= o.fast.from) boost = Math.min(1.6, boost + 0.45); },
+      wheel: function (px) { if (choosing) { var now = performance.now(); wacc += px; if (Math.abs(wacc) >= 140 && now - lastStep > 380) { lastStep = now; film.turn(wacc > 0 ? 1 : -1); wacc = 0; } return; } if (gated && !opened && px > 0) scrub(px * 0.006); else if (o.fast && opened && px > 0 && v.currentTime >= o.fast.from) boost = Math.min(1.6, boost + px * 0.004); },
+      stop: function () { ended = true; cancelAnimationFrame(raf); VOICE.stop(); el.remove(); film = null; }
+    };
+    var begun = false;
+    function begin() { if (begun || ended) return; begun = true; try { v.currentTime = startAt; } catch (e) {} v.defaultPlaybackRate = v.playbackRate = o.rate || FILM_RATE; v.play().catch(function () {}); VOICE.preload(o.cues.map(function (q) { return q[2]; })); raf = requestAnimationFrame(loop);
+      var shown = function () { v.classList.add('live'); }; if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(shown); else setTimeout(shown, 120); }
+    var go0 = o.instant ? 0 : 520; // let the dip to black finish first
+    if (v.readyState >= 4) setTimeout(begin, go0); else { v.addEventListener('canplaythrough', begin, { once: true }); setTimeout(begin, 2500); }
+  }
+  // 1) prologue: lamp on, who you are, the question, why books are not enough, then into the laptop screen (the email)
+  function playPrologue() {
+    startMusic(); go(0); preloadFilm('video/doors.mp4');
+    playFilm({ instant: true, src: 'video/prologue.mp4#t=0.4', rate: 1.15, cues: [ // timed to the recorded voice (audio/voice), with about a second and a half of quiet between lines
+      [2.0, 7.0, 'You are an <mark>archaeology</mark> student, writing a paper on <mark>animal anatomy</mark>.'],
+      [8.8, 13.0, 'For your research, you want to study real wolf bones.'],
+      [14.8, 17.9, 'But you have no access to wolf bones to study.'],
+      [19.8, 25.6, 'Now you will write to a museum regarding your visit for research.'] ],
+      sfx: [[1.7, camWhoosh], [17.9, SND.lid]],
+      done: function () { musicTo(.18, 1200); var c = stage.querySelector('#card'); if (c && c.animate) c.animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' }); } });
+  }
+  // 2) after the reply: the museum doors (the knob opens them), the corridor, then the visitors' book
+  function playDoors() {
+    musicTo(.35, 1500);
+    playFilm({ src: 'video/doors.mp4', sign: 'Zoological Museum', signTill: 6.5, gateSfx: 'museum-door',
+      gate: { at: 3.75, to: 7.1, hint: 'Turn the knob to open the doors' }, fast: { from: 7.4, rate: 1.35, hint: 'Turn the knob to walk faster' }, cues: [
+      [0.4, 3.7, 'You visit the museum.'],
+      ],
+      sfx: [[0.30, function () { SND.step(); }], [0.92, function () { SND.step(); }], [1.54, function () { SND.step(); }], [2.16, function () { SND.step(); }], [2.78, function () { SND.step(); }], [3.40, function () { SND.step(); }], [7.3, camWhoosh], [7.90, function () { SND.step(true); }], [8.60, function () { SND.step(true); }], [9.30, function () { SND.step(true); }], [10.00, function () { SND.step(true); }], [10.70, function () { SND.step(true); }], [11.40, function () { SND.step(true); }], [12.10, function () { SND.step(true); }], [12.80, function () { SND.step(true); }], [13.50, function () { SND.step(true); }], [14.20, function () { SND.step(true); }], [14.90, function () { SND.step(true); }], [15.60, function () { SND.step(true); }], [16.30, function () { SND.step(true); }], [16.6, SND.done]],
+      handoff: function () { if (!shelfGltf || !window.THREE) return false; musicTo(.12, 1500); go(2); playShelf3D(shelfGltf, false, true); return true; },
+      done: function () { musicTo(.12, 1500); go(2); playShelfLive(true); } });
+  }
+  // ---------- the shelf as live 3D: the knob swings the steel doors open, then turns through the boxes;
+  // the chosen box glows and slides forward, a press picks it, and the right one flies out to the visitor's table.
+  var shelfAsset = null, shelfGltf = null;
+  function loadShelf() {
+    if (shelfAsset) return shelfAsset;
+    var T = window.THREE; if (!T) return Promise.reject(new Error('three.js missing'));
+    var base = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
+    shelfAsset = (T.GLTFLoader ? Promise.resolve() : loadScript(base + 'loaders/GLTFLoader.js'))
+      .then(function () { return new Promise(function (ok, fail) { new T.GLTFLoader().load('model/shelf.glb', ok, undefined, fail); }); });
+    shelfAsset.then(function (g) { shelfGltf = g; });
+    shelfAsset.catch(function () { shelfAsset = null; });
+    return shelfAsset;
+  }
+  function playShelf3D(gltf, skipBook, instant) {
+    var T = window.THREE;
+    var el = document.createElement('div'); el.className = 'film shelf3d'; el.id = 'film';
+    el.innerHTML = '<canvas></canvas><div class="fchoose"></div><p class="fcap" aria-live="polite"></p><p class="fhint" hidden></p><p class="fbig" aria-live="polite"></p>';
+    stage.appendChild(el); if (instant) { el.style.transition = 'none'; el.classList.add('in'); } else requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
+    var cvs = el.querySelector('canvas'), cap = el.querySelector('.fcap'), hint = el.querySelector('.fhint'), big = el.querySelector('.fbig'), labels = el.querySelector('.fchoose');
+    var renderer; try { renderer = new T.WebGLRenderer({ canvas: cvs, antialias: true }); } catch (e) { el.remove(); playShelf(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.setClearColor(0x24150a);
+    var scene = new T.Scene(); scene.fog = new T.Fog(0x24150a, 4, 9);
+    var camera = new T.PerspectiveCamera(36, 16 / 10, 0.05, 30);
+    var CAM0 = new T.Vector3(0, 1.35, 6.2), CAM1 = new T.Vector3(0, 1.05, 3.85), LOOK = new T.Vector3(0, 0.98, -0.2);
+    camera.position.copy(CAM0); camera.lookAt(LOOK);
+    var hemi = new T.HemisphereLight(0xffcf94, 0x2a1606, 0.35); scene.add(hemi);
+    var spot = new T.SpotLight(0xffe6c4, 3.2, 9, 0.62, 0.55, 1.4); spot.position.set(0, 3.4, 1.6); spot.target.position.set(0, 0.9, 0.2); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024);
+    scene.add(spot, spot.target);
+    var inside = new T.PointLight(0xffd29a, 0, 2.4, 1.6); inside.position.set(0, 1.85, -0.15); scene.add(inside);
+    var fill = new T.PointLight(0xffdcae, 0, 7, 1.2); fill.position.set(0.4, 1.5, 2.9); scene.add(fill);
+    var floor = new T.Mesh(new T.PlaneGeometry(14, 14), new T.MeshStandardMaterial({ color: 0x2a1d15, roughness: 0.85 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    var wall = new T.Mesh(new T.PlaneGeometry(14, 6), new T.MeshStandardMaterial({ color: 0x2a1708, roughness: 0.95 })); wall.position.set(0, 3, -0.75); scene.add(wall);
+    var root = gltf.scene.clone(true); scene.add(root);
+    // the visitor's table, with the visitors' book on it (in front of the cabinet, behind where the camera ends up)
+    var TBZ = 4.75, wood = new T.MeshStandardMaterial({ color: 0x5e3720, roughness: 0.7 });
+    var table = new T.Mesh(new T.BoxGeometry(1.3, 0.05, 0.7), wood); table.position.set(0, 0.75, TBZ); table.receiveShadow = true; scene.add(table);
+    var pc = document.createElement('canvas'); pc.width = 512; pc.height = 680; var g = pc.getContext('2d');
+    g.fillStyle = '#FBF4E2'; g.fillRect(0, 0, 512, 680);
+    g.fillStyle = '#2B2A27'; g.font = '400 44px "Source Serif 4", Georgia, serif'; g.fillText("VISITORS' BOOK", 44, 92);
+    g.font = 'italic 26px "Source Serif 4", Georgia, serif'; g.fillStyle = '#5A5548'; g.fillText('Sign in before you measure.', 44, 140);
+    g.font = '700 20px "DM Sans", Arial'; g.fillText('NAME', 44, 200); g.fillText('WHERE FROM', 250, 200); g.fillText('TIME', 410, 200);
+    g.strokeStyle = '#b9ad8f'; g.lineWidth = 2; for (var ly = 212; ly < 660; ly += 46) { g.beginPath(); g.moveTo(44, ly); g.lineTo(470, ly); g.stroke(); }
+    g.beginPath(); g.moveTo(236, 212); g.lineTo(236, 650); g.moveTo(400, 212); g.lineTo(400, 650); g.stroke();
+    var ptex = new T.CanvasTexture(pc); ptex.encoding = T.sRGBEncoding; ptex.anisotropy = 4;
+    var paper = new T.MeshStandardMaterial({ color: 0xFBF4E2, roughness: 0.9 }), pageTop = new T.MeshStandardMaterial({ map: ptex, roughness: 0.9 });
+    var coverM = new T.MeshStandardMaterial({ color: 0x612826, roughness: 0.6 });
+    var book = new T.Group(); book.position.set(-0.11, 0.776, TBZ - 0.05); book.rotation.y = 0.06; scene.add(book);
+    var back = new T.Mesh(new T.BoxGeometry(0.22, 0.012, 0.31), coverM); back.position.set(0.11, 0.006, 0); book.add(back);
+    var pagesR = new T.Mesh(new T.BoxGeometry(0.205, 0.019, 0.29), [paper, paper, pageTop, paper, paper, paper]); pagesR.position.set(0.108, 0.0215, 0); book.add(pagesR);
+    var lid = new T.Group(); lid.position.set(0, 0.031, 0); book.add(lid);
+    var cover = new T.Mesh(new T.BoxGeometry(0.22, 0.01, 0.31), coverM); cover.position.set(0.11, 0.005, 0); lid.add(cover);
+    var inner = new T.Mesh(new T.BoxGeometry(0.205, 0.004, 0.29), paper); inner.position.set(0.108, -0.002, 0); lid.add(inner);
+    var label = new T.Mesh(new T.PlaneGeometry(0.12, 0.05), new T.MeshStandardMaterial({ color: 0xF3E7C4, roughness: 0.9 })); label.rotation.x = -Math.PI / 2; label.position.set(0.11, 0.0105, 0); lid.add(label);
+    book.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    // the same lamp and camera as the last frame of the museum-walk film (its camera: 0.95 m back, 0.75 m above the table, 30 mm lens)
+    var lamp = new T.SpotLight(0xff9440, 0, 4, 0.7, 0.75, 1.2); lamp.position.set(0, 1.9, TBZ + 0.2); lamp.target.position.set(0, 0.78, TBZ); scene.add(lamp, lamp.target);
+    var BOOKCAM = new T.Vector3(0, 1.5, TBZ + 0.95), BOOKLOOK = new T.Vector3(0, 0.92, TBZ - 0.1), BOOKFOV = 41.1;
+    root.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.material = o.material.clone(); } });
+    var hingeL = root.getObjectByName('CabHingeL'), hingeR = root.getObjectByName('CabHingeR');
+    var boxes = [1, 2, 3].map(function (n) { var b = root.getObjectByName('ArchiveBox' + n); return { obj: b, home: b.position.clone(), out: 0, glow: 0 }; });
+    var ITEMS = [{ label: 'Ursus arctos', msg: 'Ursus arctos is the brown bear. You are studying a wolf.' }, { label: 'Canis lupus', ok: true }, { label: 'Vulpes vulpes', msg: 'Vulpes vulpes is the red fox. A wolf is a different animal.' }];
+    var btns = ITEMS.map(function (it, n) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fpick'; b.innerHTML = '<i>Box ' + (n + 1) + '</i>' + it.label; labels.appendChild(b); b.addEventListener('click', function (e) { e.stopPropagation(); if (mode === 'choose') { csel = n; SND.tick(); pick(); } }); return b; });
+    var flyFrom = null, camFrom = null, LAND = new T.Vector3(0.38, 0.775 + 0.13, TBZ - 0.04), ENDLOOK = new T.Vector3(0.12, 0.86, TBZ - 0.06);
+    var BOOK0 = book.position.clone(), bookFly = 0;
+    var mode = skipBook ? 'approach' : 'book', bookT = performance.now(), cover0 = 0, door = 0, doorTarget = 0, csel = 0, alive = true, t0 = performance.now(), last = t0, flyT = 0, picked = null, lastCreak = 0, wacc = 0, lastStep = 0;
+    function say(html) { if (cap.innerHTML === html) return; cap.classList.remove('on'); void cap.offsetWidth; cap.innerHTML = html; if (html) { cap.classList.add('on'); VOICE.say(html); } }
+    function showHint(h) { hint.innerHTML = h ? TURNTIP + h : ''; hint.hidden = !h; }
+    if (mode === 'book') { camera.position.copy(BOOKCAM); camera.fov = BOOKFOV; camera.updateProjectionMatrix(); camera.lookAt(BOOKLOOK); lamp.intensity = 1.95; spot.intensity = 0; hemi.intensity = 0.12; say('Your visitors&rsquo; book.'); }
+    else { say('The bones are kept behind closed doors.'); setTimeout(camWhoosh, 150); }
+    var fromPos = CAM0.clone(), fromLook = LOOK.clone(), fromFov = 36;
+    function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function place() {
+      // labels sit to the right of each box, tracking the 3D position
+      var w = cvs.clientWidth, h = cvs.clientHeight;
+      boxes.forEach(function (b, n) {
+        var p = new T.Vector3(); b.obj.getWorldPosition(p); p.x += 0.33; p.project(camera);
+        btns[n].style.left = ((p.x * 0.5 + 0.5) * 100) + '%'; btns[n].style.top = ((-p.y * 0.5 + 0.5) * 100) + '%';
+        btns[n].classList.toggle('sel', mode === 'choose' && n === csel);
+      });
+    }
+    function pick() {
+      var it = ITEMS[csel];
+      if (!it.ok) { SND.wrong(); var b = btns[csel]; b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); boxes[csel].shake = 1; say(it.msg); return; }
+      SND.select(); mode = 'fly'; picked = boxes[csel]; flyT = performance.now(); labels.classList.add('done'); showHint('');
+      say('<mark>Canis lupus</mark>: the wolf. It&rsquo;s coming to you.'); SFX('box-pull');
+      setTimeout(function () { if (!alive) return; SND.land(); el.classList.add('dim'); say(''); VOICE.say('Box 2 is on the table in front of you', true); big.innerHTML = 'Box 2 is on the table in front of you<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2v22M4 17l8 9 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; big.classList.add('on'); }, 2100);
+      setTimeout(function () { if (alive) end(); }, 4700);
+    }
+    function end() {
+      if (!alive) return; alive = false; el.classList.add('closing');
+      film = { press: function () {}, turn: function () {}, wheel: function () {}, stop: function () {} };
+      setTimeout(function () { film = null; go(5); requestAnimationFrame(function () { el.classList.add('out'); }); setTimeout(function () { el.remove(); renderer.dispose(); }, 1000); }, 700);
+    }
+    function frame(now) {
+      if (!alive && !el.parentNode) return; requestAnimationFrame(frame);
+      var dt = Math.min(0.05, (now - last) / 1000); last = now; var t = (now - t0) / 1000;
+      if (mode === 'book') {
+        var bt = (now - bookT) / 1000, open = ease(Math.max(0, Math.min(1, (bt - 0.9) / 1.4)));
+        lid.rotation.z = open * Math.PI * 0.985; if (bt > 0.9 && !cover0) { cover0 = 1; SFX('book-open'); }
+        // then the open book lifts, swings up toward the visitor, grows, and drops out of the screen onto the real table
+        var bf = Math.max(0, Math.min(1, (bt - 3.0) / 1.3)), bd = Math.max(0, Math.min(1, (bt - 4.3) / 0.55));
+        if (bf > 0) { if (!bookFly) { bookFly = 1; say(''); }
+          var e1 = ease(bf); book.position.set(BOOK0.x + (0.11 - BOOK0.x) * e1, BOOK0.y + 0.4 * e1 - bd * bd * 1.3, BOOK0.z + 0.36 * e1 + bd * 0.12);
+          book.rotation.x = e1 * 0.95 + bd * 0.7; book.rotation.y = 0.06 * (1 - e1); }
+        if (bd >= 1 && bookFly === 1) { bookFly = 2; book.visible = false; SND.land(); el.classList.add('dim');
+          VOICE.say('The visitors&rsquo; book is on the table in front of you'); big.innerHTML = 'The visitors&rsquo; book is on the table in front of you<small class="fsub">Write your name in it</small><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2v22M4 17l8 9 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; big.classList.add('on'); }
+        if (bookFly === 2 && hint.hidden) showHint('Press the knob when you have signed');
+      }
+      if (mode === 'approach') { var k = Math.min(1, t / 2.6), kk = ease(k); camera.position.lerpVectors(fromPos, CAM1, kk); var lk = fromLook.clone().lerp(LOOK, kk); camera.lookAt(lk); if (camera.fov !== 36) { camera.fov = fromFov + (36 - fromFov) * kk; camera.updateProjectionMatrix(); } lamp.intensity *= 0.97; spot.intensity = 3.2 * kk; hemi.intensity = 0.12 + 0.23 * kk; if (k >= 1) { mode = 'gate'; showHint('Turn the knob to open the shelf'); } }
+      door += (doorTarget - door) * (1 - Math.exp(-dt / 0.22));
+      if (hingeL) hingeL.rotation.y = -door * 1.75; if (hingeR) hingeR.rotation.y = door * 1.75;
+      inside.intensity = 2.2 * door; fill.intensity = 1.4 * door;
+      if (mode === 'gate' && door > 0.985) { mode = 'choose'; door = doorTarget = 1; showHint('Turn the knob to choose a box, press to pick'); say('Each box holds one animal, labelled with its Latin name. Which one is the wolf?'); labels.classList.add('on'); }
+      boxes.forEach(function (b, n) {
+        var want = (mode === 'choose' && n === csel) ? 1 : 0;
+        b.out += (want - b.out) * (1 - Math.exp(-dt / 0.12)); b.glow += (want - b.glow) * (1 - Math.exp(-dt / 0.15));
+        var sx = b.shake ? Math.sin(b.shake * 40) * 0.025 * b.shake : 0; if (b.shake) b.shake = Math.max(0, b.shake - dt * 2.5);
+        if (b !== picked) b.obj.position.set(b.home.x + sx, b.home.y, b.home.z + b.out * 0.16);
+        b.obj.traverse(function (o) { if (o.isMesh && o.material.emissive) { o.material.emissive.setRGB(0.9 * b.glow, 0.55 * b.glow, 0.15 * b.glow); o.material.emissiveIntensity = 0.55; } });
+      });
+      if (mode === 'fly' && picked) {
+        // out of the shelf, toward the visitor, then it drops out of the bottom of the screen onto the real table
+        var f = (now - flyT) / 1000, p = picked.home.clone();
+        if (f < 0.8) { p.z += 0.16 + ease(f / 0.8) * 0.55; }
+        else if (f < 1.8) { var g = ease((f - 0.8) / 1.0); p.z += 0.71 + g * 1.15; p.x += g * 0.35; p.y += g * 0.12; picked.obj.rotation.y = -g * 0.12; }
+        else { var g2 = Math.min(1, (f - 1.8) / 0.55); p.z += 1.86 + g2 * 0.25; p.x += 0.35; p.y += 0.12 - g2 * g2 * 1.6; picked.obj.rotation.x = g2 * 0.6; }
+        picked.obj.position.copy(p);
+      }
+      place(); renderer.render(scene, camera);
+    }
+    function resize() { var w = el.clientWidth || 800, h = el.clientHeight || 500; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    resize(); window.addEventListener('resize', resize); requestAnimationFrame(frame);
+    function openBy(dp) { if (mode !== 'gate' && mode !== 'approach') return; if (mode === 'approach') { t0 = performance.now() - 2600; } doorTarget = Math.min(1, doorTarget + dp); showHint(''); if (!lastCreak) { lastCreak = performance.now(); SFX('shelf-open', 0.4); } }
+    film = {
+      press: function () { if (mode === 'book') { if (bookFly < 2) return; SND.select(); el.classList.remove('dim'); big.classList.remove('on'); lid.rotation.z = Math.PI * 0.985; fromPos = camera.position.clone(); fromLook = BOOKLOOK.clone(); fromFov = camera.fov; mode = 'approach'; t0 = performance.now(); showHint(''); say('The bones are kept behind closed doors.'); camWhoosh(); SND.step(true); setTimeout(function () { SND.step(true); }, 450); return; } if (mode === 'choose') pick(); else if (mode === 'gate' || mode === 'approach') openBy(1); },
+      turn: function (d) { if (mode === 'choose') { csel = (csel + d + 3) % 3; SND.tick(); } else if (d > 0) openBy(0.18); },
+      wheel: function (px) { if (mode === 'choose') { var now = performance.now(); wacc += px; if (Math.abs(wacc) >= 140 && now - lastStep > 380) { lastStep = now; film.turn(wacc > 0 ? 1 : -1); wacc = 0; } } else if (px > 0) openBy(px * 0.0016); },
+      stop: function () { alive = false; el.remove(); renderer.dispose(); film = null; }
+    };
+  }
+  function playShelfLive(fromDoors) {
+    // from the doors: the book on the table first, then the shelf; from the visitors' book screen: straight to the shelf
+    if (!window.THREE) { if (!fromDoors) playShelf(); return; }
+    loadShelf().then(function (g) { if (cur === 2 && !film) playShelf3D(g, !fromDoors); }, function () { if (!fromDoors) playShelf(); });
+  }
+  function playShelf() {
+    playFilm({ src: 'video/shelf.mp4', gateSound: SND.clunk,
+      gate: { at: 2.5, to: 5.0, hint: 'Turn the knob to open the shelf' },
+      choose: { at: 6.46, ask: 'Which box holds the wolf?', hint: 'Turn the knob to choose a box, press to pick', items: [
+        { x: 38.05, y: 21.45, w: 18.6, h: 17.2, lx: 50, label: 'Ursus arctos', msg: 'Ursus arctos is the brown bear. You are studying a wolf.' },
+        { x: 38.15, y: 53.55, w: 18.4, h: 15.4, lx: 50, label: 'Canis lupus', ok: true },
+        { x: 38.25, y: 84.15, w: 18.2, h: 19.2, lx: 50, label: 'Vulpes vulpes', msg: 'Vulpes vulpes is the red fox. A wolf is a different animal.' } ] },
+      cues: [
+      [0.3, 2.45, 'The bones are kept behind closed doors.'],
+      [2.5, 6.4, 'Each box holds one animal, labelled with its Latin name.'],
+      [6.7, 9.6, '<mark>Canis lupus</mark>: the wolf. It&rsquo;s coming to you.'],
+      [11.1, 99, 'Box 2 is on the table in front of you', 'big'] ],
+      hold: 2.6,
+      sfx: [[6.7, function () { SFX('box-pull'); }], [11.0, SND.land]],
+      done: function () { go(5); } });
+  }
+  // the ending: back at the student's desk; then the real publishing board, which is beside the booth (BOARD_SIDE)
+  function playPublish() {
+    musicTo(.35, 1500);
+    playFilm({ src: 'video/ending.mp4', cues: [
+      [0.6, 2.2, 'You have your reading now.'],
+      [3.2, 6.0, 'Research only counts when it is <mark>shared</mark>.'],
+      [6.9, 99, 'Like every osteologist, you publish it, so others can read it, check it and build on it.'] ],
+      hold: 0.8,
+      sfx: [[0.4, camWhoosh], [7.6, SND.lid], [11.0, SND.done]],
+      done: function () { musicTo(.15, 1500); go(10); } });
+  }
+  function playFire() {
+    musicTo(.3, 1500);
+    playFilm({ src: 'video/fire.mp4',
+      gateSfx: 'shelf-close', gate: { at: 3.75, to: 6.25, hint: 'Turn the knob to close the door' }, cues: [
+      [0.3, 3.7, 'Every box goes back where it belongs.'],
+      [3.75, 6.6, 'Fire doors are heavy for a reason.'],
+      [6.9, 10.2, 'At night, the museum is dark and quiet.'],
+      [10.5, 15.4, 'If a fire ever breaks out, the closed door <mark>keeps the bones safe</mark>.'],
+      [15.9, 99, 'In the morning, everything is just as it was.'] ],
+      sfx: [[0.5, function () { SFX('box-pull'); }], [16.2, SND.done]],
+      done: function () { musicTo(.12, 1500); go(nextOf(9)); } });
   }
   function dropIntro() { var d = $('#intro'); if (d) d.remove(); intro = false; introLeaving = false; stage.classList.remove('in-intro'); }
   // the big title flies up and shrinks into the header logo while the museum wall fades to the first screen
@@ -1752,7 +2471,7 @@ void main(){
     setTimeout(function () { stage.classList.remove('in-intro'); }, 1100);
     setTimeout(dropIntro, 1450);
   }
-  function start() { render(); if (!$('#intro')) showIntro(); startLoadAhead(); }
+  function start() { render(); if (!$('#intro')) showIntro(); startLoadAhead(); if (FEATURES.story) preloadFilm('video/prologue.mp4'); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
   setTimeout(function () { if (!stage.firstChild) start(); }, 1200);
 })();
